@@ -64,6 +64,8 @@ const primary = {
   toolPostLink: "原帖",
   toolNearestTitle: "最接近的三张",
   toolPlanKicker: "今天的单子",
+  toolDownload: "下载这份清单",
+  toolDownloadFile: "需求雷达-开工清单.md",
 
   // ---- card fields ----
   fieldPain: "谁在痛",

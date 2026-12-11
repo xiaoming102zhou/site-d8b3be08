@@ -49,12 +49,14 @@ const PRICE = {
 };
 
 const OMIT = new Set(["不含", "—", "-", ""]);
+/** 计费周期一行在卡片的价位里已经说过一次，不再进要点列表。 */
+const SKIP_LABELS = new Set(["计费周期"]);
 
 /** 从对照表的一列里取这个档真正拿到的额度，行名 + 数值，逐条。 */
 function bulletsFor(rows: string[][], column: number): string[] {
   return rows
     .map((cells) => [cells[0], cells[column]] as const)
-    .filter(([, value]) => typeof value === "string" && !OMIT.has(value))
+    .filter(([label, value]) => typeof value === "string" && !OMIT.has(value) && !SKIP_LABELS.has(label))
     .map(([label, value]) => `${label}：${value}`);
 }
 
@@ -79,8 +81,9 @@ export default function PricingPage({ route, content, config }: Props) {
       id: "free",
       name: nameFree,
       bullets: bulletsFor(rows, 1),
-      monthly: { headline: nameFree },
-      yearly: { headline: nameFree },
+      // 档名已经写着「免费」，大字价位写 $0，同一张卡上不再重复一个词。
+      monthly: { headline: "$0" },
+      yearly: { headline: "$0" },
       oneOff: true,
     },
     {

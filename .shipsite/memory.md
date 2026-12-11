@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-11 · Never point next.config distDir away from "dist" or replace the postbuild step to dodge a Windows "EBUSY rmdir dist": the lock is a leftover `npx serve dist`/wrangler process, and the workaround silently drops flatten-rs — why: Turn 15 moved the export to .next-export with a sync script; the build then shipped unflattened RSC payloads and no CSP manifest. Killing the stale serve processes freed dist and `npm run build` passed with the original config restored. (from run_b2436681-db2)
 
 ## Product decisions
 - 2026-12-11 · 首页的工具下方顺序固定为：开场段落 →「输入一个方向，马上看命中的需求卡片」→ 三步（+旁栏图 /images/first-directions.png）→ 五件事表格 → 它不做什么 → 常见问题，回工具的动作「回到上面再筛一个方向」放在问答区块末尾、指向 #tool，边界区块不重复它。 — why: 冻结文案里 faq 是最后一个区块，回工具的动作若放在 limits 就会落到问答之前（上一轮记忆里已记录过同一个坑），页面结尾的呼应动作必须跟着最后一个区块走。 (from run_e420dc9a-be6)

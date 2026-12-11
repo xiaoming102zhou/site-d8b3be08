@@ -7,19 +7,19 @@
    (app/frame.css); everything below is this site's look. */
 
 :root {
-  --background: #0e2a24;
-  --surface: #16382f;
-  --surface-alt: #102f27;
-  --surface-raised: #1c4439;
-  --text: #eef3eb;
-  --text-muted: #a9c4b6;
-  --line: #2f5749;
-  --line-strong: #4a7362;
-  --accent: #f0b429;
-  --on-accent: #14251d;
+  --background: #0d302a;
+  --surface: #14453b;
+  --surface-alt: #0a241f;
+  --surface-raised: #1b5147;
+  --text: #f2eee3;
+  --text-muted: #9cc3b4;
+  --line: #2b5c4e;
+  --line-strong: #3c6b5c;
+  --accent: #f1b233;
+  --on-accent: #10231d;
   --accent-soft: #2c3a22;
-  --accent-line: #6f5a1a;
-  --secondary: #9dc0b0;
+  --accent-line: #6f5c2b;
+  --secondary: #9cc3b4;
   --secondary-soft: #1b3d33;
   --secondary-line: #356052;
   --ok: #7fd1a6;
@@ -67,7 +67,7 @@ h1, h2, h3, h4 {
 p { text-wrap: pretty; }
 
 a { color: var(--accent); text-underline-offset: 3px; }
-a:hover { color: #ffd264; }
+a:hover { color: #f7c355; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -271,7 +271,7 @@ a:hover { color: #ffd264; }
 
 .radar-body {
   display: grid;
-  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(280px, 0.62fr) minmax(0, 1.38fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -354,13 +354,13 @@ a:hover { color: #ffd264; }
   transition: background-color 140ms var(--ease), transform 140ms var(--ease);
 }
 .capability-actions .primary:hover,
-.radar-submit:hover { background: #ffc94a; }
+.radar-submit:hover { background: #f7c355; }
 .capability-actions .primary:active,
-.radar-submit:active { background: #d99f16; transform: translateY(1px); }
+.radar-submit:active { background: #d89a18; transform: translateY(1px); }
 .capability-actions .primary[aria-disabled="true"],
 .radar-submit[aria-disabled="true"] {
-  background: #b99a51;
-  color: #26311f;
+  background: #6f5c2b;
+  color: #f2eee3;
   cursor: not-allowed;
 }
 
@@ -373,15 +373,9 @@ a:hover { color: #ffd264; }
   min-height: 260px;
 }
 
-/* 桌面：结果栏就地限高、内部滚动。输入 → 检索 → 结果 → 开工清单整个闭环
-   留在一屏里（1440×900），长清单在栏内滚，不把页面的主路径撑到折叠线以下。 */
+/* 桌面：同样不截断结果，长内容由页面滚动承担。 */
 @media (min-width: 960px) {
-  .radar-out {
-    max-height: clamp(300px, calc(100vh - 520px), 520px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-  }
+  .radar-out { overflow: visible; }
 }
 
 .radar-idle-title,
@@ -554,8 +548,8 @@ a:hover { color: #ffd264; }
   font-weight: 700;
   cursor: pointer;
 }
-.radar-copy:hover { background: #ffc94a; }
-.radar-copy:active { background: #d99f16; }
+.radar-copy:hover { background: #f7c355; }
+.radar-copy:active { background: #d89a18; }
 
 @media (max-width: 980px) {
   .radar-body { grid-template-columns: 1fr; }
@@ -626,8 +620,8 @@ a:hover { color: #ffd264; }
   font-weight: 700;
   text-decoration: none;
 }
-.button-primary:hover { background: #ffc94a; color: var(--on-accent); }
-.button-primary:active { background: #d99f16; }
+.button-primary:hover { background: #f7c355; color: var(--on-accent); }
+.button-primary:active { background: #d89a18; }
 
 .button-quiet {
   display: inline-flex;
@@ -1009,14 +1003,17 @@ a:hover { color: #ffd264; }
 .radar-plan-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
 .radar-plan[open] .radar-plan-text { margin-top: 0.75rem; }
 
-/* 桌面端：整个闭环停在一屏里 —— 结果在内框滚动，页面不跟着长 */
+/* 桌面：结果栏是一块自己能滚的面板 —— 输入、开始、读数、命中的卡片和带走清单
+   都停在 1440×900 的一屏里，不必上下找结果。面板滚而不是把字切死：滚动条常驻，
+   底部留出内边距，读到哪一行由访客自己决定。 */
 @media (min-width: 981px) {
   .radar-out {
-    max-height: max(340px, calc(100dvh - 430px));
+    min-height: 0;
+    max-height: calc(100dvh - 220px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-gutter: stable;
+    padding-bottom: 0.9rem;
   }
 }
 
@@ -1252,9 +1249,9 @@ a.button-primary, a.button-secondary, .plan-switch-btn, .doc-link { text-decorat
    ------------------------------------------------------------------ */
 
 :root {
-  --paper: #f4efe2;
+  --paper: #f3eddc;
   --paper-line: #d8cfb8;
-  --ink: #16241d;
+  --ink: #16241f;
   --ink-muted: #4c5c52;
 }
 
@@ -1592,4 +1589,44 @@ a.button-primary, a.button-secondary, .plan-switch-btn, .doc-link { text-decorat
   .radar-index-card,
   .radar-copy,
   .radar-chip { transition: none; }
+}
+
+/* 清单的第二个出口：一键复制之外，下载成一份文件带走。 */
+a.radar-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #b9ae95;
+  background: #f6f1e4;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+a.radar-download:hover { background: #efe8d6; border-color: #a89c80; }
+a.radar-download:active { background: #e6ddc6; }
+a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px; }
+
+/* ---------- 开工清单：按钮在纸顶，纸本身不再自己滚（避免滚动套滚动把句子切在中间） ---------- */
+.radar-slip-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.radar-slip-tools .radar-copy { margin: 0; }
+.radar-slip-text {
+  max-height: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.radar-slip .radar-copy-status:empty { display: none; }
+@media (max-width: 640px) {
+  .radar-slip-tools { position: sticky; top: 0; z-index: 2; }
+  .radar-slip-text { font-size: 0.86rem; }
 }

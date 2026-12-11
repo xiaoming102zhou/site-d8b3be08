@@ -21,6 +21,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<"none" | "ok" | "fail">("none");
   const [progress, setProgress] = useState(0);
+  const [planUrl, setPlanUrl] = useState("");
 
   const queryRef = useRef<HTMLInputElement | null>(null);
   const outRef = useRef<HTMLDivElement | null>(null);
@@ -33,6 +34,18 @@ export function DemandRadar({ t }: { t: UiStrings }) {
   const ready = query.trim().length > 0 || category !== ALL_CATEGORIES;
 
   useEffect(() => () => { timers.current.forEach((id) => window.clearTimeout(id)); }, []);
+
+  // 清单也存成一份文件：复制之外，访客可以把它下载到本地带走。
+  useEffect(() => {
+    const text = result?.plan ?? "";
+    if (!text) {
+      setPlanUrl("");
+      return undefined;
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+    setPlanUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [result]);
 
   const runWith = useCallback((nextQuery: string, nextCategory: string) => {
     timers.current.forEach((id) => window.clearTimeout(id));
@@ -241,18 +254,31 @@ export function DemandRadar({ t }: { t: UiStrings }) {
                           <p className="radar-slip-kicker">{t.toolPlanKicker}</p>
                           <h3 id={slipTitleId} className="radar-slip-title">{t.toolPlanTitle}</h3>
                           <p className="radar-slip-hint">{t.toolPlanHint}</p>
-                          <pre className="radar-slip-text">{result.plan}</pre>
-                          <button
-                            type="button"
-                            className="radar-copy"
-                            onClick={copyPlan}
-                            aria-live="polite"
-                          >
-                            {copied === "ok" ? t.toolCopied : t.toolCopy}
-                          </button>
+                          {/* 两个带走清单的动作放在清单顶部：清单本身可以很长，按钮不能被推到纸尾。 */}
+                          <div className="radar-slip-tools">
+                            <button
+                              type="button"
+                              className="radar-copy"
+                              onClick={copyPlan}
+                              aria-live="polite"
+                            >
+                              {copied === "ok" ? t.toolCopied : t.toolCopy}
+                            </button>
+                            {planUrl ? (
+                              <a
+                                className="radar-copy radar-download"
+                                href={planUrl}
+                                download={t.toolDownloadFile}
+                                data-tool-download="worklist"
+                              >
+                                {t.toolDownload}
+                              </a>
+                            ) : null}
+                          </div>
                           <p className="radar-copy-status" role="status" aria-live="polite">
                             {copied === "ok" ? t.toolCopied : copied === "fail" ? t.toolCopyFailed : ""}
                           </p>
+                          <pre className="radar-slip-text">{result.plan}</pre>
                         </aside>
                       ) : null}
                     </div>

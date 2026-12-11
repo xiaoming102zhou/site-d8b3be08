@@ -586,6 +586,61 @@ export async function handleApi(request, env) {
     if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return handleWebhook(request, env);
   }
+  if (path === "/api/_site/events") {
+    if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return handleSiteEvent(request, env);
+  }
 
   return json({ error: "not_found" }, 404);
+}
+
+// The measurement kit (lib/shipsite-events.ts, platform-owned) posts here with
+// fetch keepalive or navigator.sendBeacon. An event the page sends is always
+// answered 2xx: a visitor's page must never carry a failed request because a
+// row could not be written (Mashup Maker, 2026-11-14). Names the Worker writes
+// itself (a purchase or a refund comes from the payment webhook) are refused
+// from a browser, so a page cannot report money it did not take.
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "evt_" + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function handleSiteEvent(request, env) {
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: true, stored: 0 }, 202);
+  }
+  const events = Array.isArray(body) ? body.slice(0, 20) : body ? [body] : [];
+  const db = env?.DB;
+  if (!db) return json({ ok: true, stored: 0 }, 202);
+  const now = new Date().toISOString();
+  const country = request.cf?.country ?? null;
+  const statements = [];
+  for (const event of events) {
+    const name = String(event?.name ?? "").trim().slice(0, 40);
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || SERVER_ONLY_EVENTS.has(name)) continue;
+    let props = null;
+    try {
+      props = event?.props && typeof event.props === "object" ? JSON.stringify(event.props).slice(0, 2000) : null;
+    } catch {
+      props = null;
+    }
+    const path = typeof event?.path === "string" ? event.path.slice(0, 200) : null;
+    statements.push(
+      db
+        .prepare("INSERT INTO shipsite_events (id, name, path, props, country, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(eventId(), name, path, props, country, now),
+    );
+  }
+  if (!statements.length) return json({ ok: true, stored: 0 }, 202);
+  try {
+    await db.batch(statements);
+  } catch (error) {
+    console.warn(`site-event-insert-failed: ${error?.message ?? error}`);
+  }
+  return json({ ok: true, stored: statements.length }, 202);
 }
