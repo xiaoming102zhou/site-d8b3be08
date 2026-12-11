@@ -3,6 +3,10 @@
 // 页眉：品牌 → 两个页面链接靠在一起 → 右侧账户区；手机上收进一枚「菜单」抽屉。
 // 页脚：config.footerGroups 的三栏、脚注与备案式小字。
 
+"use client";
+
+import { usePathname } from "next/navigation";
+
 import { uiStringsFor } from "@/lib/ui-strings";
 
 export type ChromeLink = { label: string; href: string };
@@ -21,13 +25,11 @@ function currentPath(href: string): string {
   return href.endsWith("/") ? href : `${href}/`;
 }
 
-function isActive(activePath: string, href: string): boolean {
-  if (!activePath) return false;
-  return currentPath(activePath) === currentPath(href);
-}
-
 export function SiteHeader({ config, activePath = "" }: { config: ChromeConfig; activePath?: string }) {
   const t = uiStringsFor(config.language ?? "zh-CN");
+  const pathname = usePathname();
+  const here = activePath || pathname || "";
+  const isActive = (href: string) => (here ? currentPath(here) === currentPath(href) : false);
   const nav = config.nav ?? [];
   const groups = config.footerGroups ?? [];
   const pageLinks = groups.flatMap((group) => group.links).filter((link) => !nav.some((item) => currentPath(item.href) === currentPath(link.href)));
@@ -51,7 +53,7 @@ export function SiteHeader({ config, activePath = "" }: { config: ChromeConfig; 
               key={item.href}
               className="chrome-link"
               href={item.href}
-              aria-current={isActive(activePath, item.href) ? "page" : undefined}
+              aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -70,7 +72,7 @@ export function SiteHeader({ config, activePath = "" }: { config: ChromeConfig; 
                   key={item.href}
                   className="chrome-link"
                   href={item.href}
-                  aria-current={isActive(activePath, item.href) ? "page" : undefined}
+                  aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   {item.label}
                 </a>
@@ -80,7 +82,7 @@ export function SiteHeader({ config, activePath = "" }: { config: ChromeConfig; 
                   key={link.href}
                   className="chrome-link"
                   href={link.href}
-                  aria-current={isActive(activePath, link.href) ? "page" : undefined}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                 >
                   {link.label}
                 </a>

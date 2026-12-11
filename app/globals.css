@@ -373,6 +373,17 @@ a:hover { color: #ffd264; }
   min-height: 260px;
 }
 
+/* 桌面：结果栏就地限高、内部滚动。输入 → 检索 → 结果 → 开工清单整个闭环
+   留在一屏里（1440×900），长清单在栏内滚，不把页面的主路径撑到折叠线以下。 */
+@media (min-width: 960px) {
+  .radar-out {
+    max-height: clamp(300px, calc(100vh - 520px), 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
 .radar-idle-title,
 .radar-working-title,
 .radar-result-count {
@@ -748,7 +759,8 @@ a:hover { color: #ffd264; }
 /* ---------- page bands + section heads (inner pages) ---------- */
 .band { padding: 3.25rem 0; }
 .band-alt { background: var(--surface-alt); }
-.wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+.wrap { max-width: 1152px; margin: 0 auto; }
+@media (max-width: 1247px) { .wrap { padding-left: 1.5rem; padding-right: 1.5rem; } }
 .section-guide { scroll-margin-top: 1.5rem; }
 .section-head { display: grid; gap: 0.55rem; margin: 0 0 1.75rem; }
 .section-head h2 { margin: 0; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.35; }

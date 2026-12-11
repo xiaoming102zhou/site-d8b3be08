@@ -5,8 +5,10 @@
 // 最后是计费与退款的问答。卖的是每月导出与简报类目，不是检索次数。
 
 import type { PageContent } from "../../lib/content";
+import type { ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { RichText } from "./RichText";
+import { PageShell } from "./PageShell";
 import {
   CopyTable,
   FaqList,
@@ -17,8 +19,9 @@ import {
 } from "./DocParts";
 
 type Props = {
+  route: { path: string };
   content: PageContent;
-  config: { language?: string; publicSalesAllowed?: boolean };
+  config: ChromeConfig & { publicSalesAllowed?: boolean };
 };
 
 type PricingContent = {
@@ -82,7 +85,7 @@ function parsePlan(section: CopySection): Plan[] {
   });
 }
 
-export default function PricingPage({ content, config }: Props) {
+export default function PricingPage({ route, content, config }: Props) {
   const c = content as unknown as PricingContent;
   const t = uiStringsFor(config.language ?? "zh");
   const salesOpen = config.publicSalesAllowed === true;
@@ -95,7 +98,8 @@ export default function PricingPage({ content, config }: Props) {
   const freeCta = ctas.find((cta) => !cta.action);
 
   return (
-    <main className="page-main">
+    <PageShell config={config} activePath={route.path}>
+    <main id="main" className="page-main">
       <header className="doc-head price-head">
         <h1>{c.h1}</h1>
         <p>
@@ -198,5 +202,6 @@ export default function PricingPage({ content, config }: Props) {
         </div>
       </div>
     </main>
+    </PageShell>
   );
 }

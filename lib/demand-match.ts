@@ -158,9 +158,9 @@ export function matchDemand(rawQuery: string, category: string, cards: DemandCar
     hits: [],
     nearest,
     adjacent,
-    plan: nearest.length
-      ? planFor(nearest.map((hit) => hit.card), `开工清单 · 方向：${rawQuery.trim()}（没有直接命中，下面是相邻类目里最接近的 ${nearest.length} 张）`)
-      : "",
+    // 没有命中就不出开工清单：清单是从命中卡片长出来的一步计划，
+    // 相邻类目的卡片只用来指路，不冒充这个方向的答案，复制按钮也不出现。
+    plan: "",
     libraryCount: cards.length,
   };
 }

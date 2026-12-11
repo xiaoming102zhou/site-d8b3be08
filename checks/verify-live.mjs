@@ -95,7 +95,9 @@ async function runHomeFlows(page, label) {
     assert(wording.length > 0, "the start button has no words");
     assert(wording !== "检索", `the start button says "${wording}" while not ready to be a verb`);
     assert(aria === "true", `aria-disabled is ${aria} while not ready`);
-    await submit.click();
+    // The site keeps the not-ready button pressable on purpose (aria-disabled, not
+    // disabled), so the press is dispatched past Playwright's aria-disabled guard.
+    await submit.click({ force: true });
     await page.waitForTimeout(250);
     const alert = await page.locator('[role="alert"], .radar-error, .radar-form-error').innerText().catch(() => "");
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") ?? "");
@@ -168,7 +170,9 @@ async function runHomeFlows(page, label) {
     await out.waitFor({ timeout: 15000 });
     const text = await out.innerText();
     assert(/没有命中的卡片/.test(text), `a made-up direction returned hits: ${text.slice(0, 120)}`);
-    assert(!/开工清单/.test(text), "an empty answer still prints a working plan");
+    assert(/相邻类目/.test(text), "an empty answer does not say where the nearest cards come from");
+    assert(!/命中 \d+ 张卡片/.test(text), "an empty answer still claims hits");
+    assert((await page.locator("button.radar-copy").count()) === 0, "an empty answer still offers a plan to copy");
     return text.split("\n")[1]?.slice(0, 80) ?? "empty answer";
   });
 
@@ -207,13 +211,31 @@ async function runHomeFlows(page, label) {
         ];
         return selectors.map((selector) => {
           const element = document.querySelector(selector);
-          if (!element) return { selector, bottom: null };
+          if (!element) return { selector, top: null, bottom: null };
           const rect = element.getBoundingClientRect();
-          return { selector, top: Math.round(rect.top), bottom: Math.round(rect.bottom) };
+          let top = rect.top;
+          let bottom = rect.bottom;
+          // The result list is long by nature and scrolls inside the tool panel on a
+          // desktop, so what the visitor sees is the box it is seen through: measure
+          // the visible part of the panel, not the height of the whole list.
+          let node = element.parentElement;
+          while (node && node !== document.body) {
+            const style = getComputedStyle(node);
+            if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 1) {
+              const box = node.getBoundingClientRect();
+              top = Math.max(top, box.top);
+              bottom = Math.min(bottom, box.bottom);
+              break;
+            }
+            node = node.parentElement;
+          }
+          return { selector, top: Math.round(top), bottom: Math.round(bottom) };
         });
       });
       const height = await page.evaluate(() => window.innerHeight);
-      const outside = boxes.filter((box) => box.bottom === null || box.bottom > height + 1);
+      const outside = boxes.filter(
+        (box) => box.bottom === null || box.bottom > height + 1 || box.top < 0 || box.top >= height,
+      );
       assert(outside.length === 0, `outside the first screen (${height}px): ${JSON.stringify(outside)}`);
       return boxes.map((box) => `${box.selector.split("=")[0]}…${box.bottom}`).join(" ");
     });
@@ -274,6 +296,9 @@ const engine = BROWSER === "webkit" ? webkit : chromium;
 const browser = await engine.launch();
 
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+// The tool's copy button writes to the clipboard; without the permission a headless
+// browser reports the manual-selection fallback instead of exercising the real path.
+await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE }).catch(() => {});
 const page = await context.newPage();
 watch(page);
 
@@ -313,6 +338,11 @@ if (BROWSER === "chromium") {
     hasTouch: true,
     deviceScaleFactor: 2,
   });
+  // A real phone grants clipboard access to the page when the button is pressed;
+  // without it the headless context refuses the write and reports a false failure.
+  await phone
+    .grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE })
+    .catch(() => {});
   await phone.addInitScript(() => {
     try {
       delete Navigator.prototype.gpu;
@@ -339,16 +369,18 @@ if (BROWSER === "chromium") {
 
   await check("phone menu", async () => {
     await phonePage.goto(BASE + "/", { waitUntil: "load" });
-    const toggle = phonePage.locator("header button").first();
-    assert((await toggle.count()) > 0, "the phone header has no menu button");
+    // The chrome opens its phone menu with a <details>/<summary> pair: a labelled
+    // disclosure that reports its state through [open].
+    const menu = phonePage.locator("header details.chrome-menu").first();
+    assert((await menu.count()) > 0, "the phone header has no menu");
+    const toggle = menu.locator("summary").first();
     const label = await toggle.getAttribute("aria-label");
-    const expanded = await toggle.getAttribute("aria-expanded");
-    assert(label && label.trim().length > 0, "the menu button has no label");
+    assert(label && label.trim().length > 0, "the menu toggle has no label");
+    assert(!(await menu.getAttribute("open")), "the phone menu starts open");
     await toggle.click();
     await phonePage.waitForTimeout(250);
-    const after = await toggle.getAttribute("aria-expanded");
-    assert(expanded !== after, "the menu button does not report its open state");
-    const links = await phonePage.locator("header nav a").count();
+    assert((await menu.getAttribute("open")) !== null, "the menu toggle does not open the menu");
+    const links = await phonePage.locator("header .chrome-menu-panel a:visible").count();
     assert(links >= 2, `the phone menu shows ${links} links`);
     return `${label} · ${links} links`;
   });
