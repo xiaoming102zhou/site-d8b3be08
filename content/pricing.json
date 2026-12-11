@@ -5,22 +5,6 @@
   "heroText": "开工档和工作室档是给独立开发者和小团队的：一个人按方向做需求验证，或者几个人同时盯几个类目。免费那部分一直能用，付费只加你每天真会用到的深度数据。",
   "ctas": [
     {
-      "label": "开通开工档 · 首月 $9",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product":"pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "开通工作室档",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
       "label": "查看退款与取消",
       "href": "/refund/",
       "primary": false

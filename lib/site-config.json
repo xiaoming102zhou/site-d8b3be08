@@ -852,7 +852,7 @@
     "privacyNote": "匹配在访客自己的浏览器里完成，方向短语不上传、不写 Cookie、不调用任何外部接口；卡片数据随页面静态加载。"
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。"],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
