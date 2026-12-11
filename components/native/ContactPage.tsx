@@ -56,7 +56,6 @@ export default function ContactPage({ route, content, config }: Props) {
               }}
             />
             <aside className="contact-aside" aria-label={t.contactAsideTitle}>
-              <h2>{t.contactAsideTitle}</h2>
               <CopySections sections={c.sections ?? []} checkedLabel={t.docTableChecked} />
             </aside>
           </div>
