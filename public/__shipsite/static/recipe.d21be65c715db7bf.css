@@ -1,0 +1,23 @@
+:root{--background:#0E2A24;--surface:#16382F;--surface-alt:#1D463B;--text:#EEF3EB;--muted:#9DC0B0;--accent:#F0B429;--on-accent:#10231D;--line:#6E9E8C;--field:#0B211C;--radius:12px;--radius-card:18px}
+html{background:var(--background)}
+body{background:var(--background);color:var(--text);font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Noto Serif SC','Songti SC','Noto Serif',Georgia,serif;font-weight:600;line-height:1.35;letter-spacing:0;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;font-weight:600}
+.ss-primary:hover{background:#FFC94A}
+.ss-primary:active{background:#D89B15}
+.ss-primary[aria-disabled='true'],.ss-primary:disabled{background:#7A6A38;color:#E8E4D6;cursor:not-allowed}
+.ss-tool{background:var(--surface);border-radius:var(--radius-card)}
+.ss-field-control{background:var(--field);border:1.5px solid var(--line);border-radius:10px;color:var(--text)}
+.ss-field-control:hover{border-color:var(--accent)}
+.ss-field-control:focus-visible{border-color:var(--accent)}
+.ss-field-label{font-size:13px;color:var(--muted)}
+.qd-card{background:var(--surface-alt);border-radius:var(--radius);border-left:6px solid var(--accent)}
+.qd-margin{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.qd-stamp{background:var(--accent);color:var(--on-accent);border-radius:6px;font-weight:600}
+.qd-copy{background:var(--text);color:var(--on-accent);border:0;border-radius:10px;font-weight:600}
+.qd-copy:hover{background:#DCE6DC}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
