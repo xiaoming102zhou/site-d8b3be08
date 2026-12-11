@@ -14,7 +14,7 @@
   --text: #f2eee3;
   --text-muted: #9cc3b4;
   --line: #2b5c4e;
-  --line-strong: #3c6b5c;
+  --line-strong: #67a68a;
   --accent: #f1b233;
   --on-accent: #10231d;
   --accent-soft: #2c3a22;
@@ -429,7 +429,7 @@ a:hover { color: #f7c355; }
   padding: 0.55rem 0.8rem;
   background: var(--surface);
   color: var(--text);
-  border: 0;
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-control);
   font: inherit;
   font-size: 0.95rem;
@@ -573,7 +573,10 @@ a:hover { color: #f7c355; }
 .ss-lead { color: var(--text-muted); font-size: 1.05rem; max-width: 68ch; }
 
 .ss-flow p { max-width: 70ch; color: var(--text); }
-.ss-flow a { color: var(--accent); }
+/* :where() keeps this at element weight: a link inside the flow that is written as the kit's
+   primary button must keep the button's ink, not be repainted accent-on-accent (404's 返回首页). */
+:where(.ss-flow) a { color: var(--accent); }
+.ss-primary:hover, .ss-primary:focus-visible { color: var(--on-accent); }
 
 .points-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .points-list > li { padding-left: 0; }
