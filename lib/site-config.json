@@ -212,6 +212,16 @@
     "verdict": "not_applicable",
     "publicExposure": true,
     "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/guides/demand-card/",
+    "contentKey": "guides-demand-card",
+    "title": "需求卡片模板：可复制格式、字段清单与填写检查",
+    "description": "照着填就能用的需求卡片模板：先看一张卡片必须有的字段，再复制空白格式，用一张真实卡片逐字段对照。原帖链接、发帖日期、观察日期怎么记，填完自己先问哪三个问题，什么时候该复核或丢掉这张卡，最后把它放回检索里比对同类。",
+    "index": true,
+    "canonical": "/guides/demand-card/",
+    "navLabel": "需求卡片模板",
+    "lastModified": "2026-12-11"
   }
 ],
   "nav": [
@@ -222,6 +232,10 @@
   {
     "label": "价格",
     "href": "/pricing/"
+  },
+  {
+    "label": "需求卡片模板",
+    "href": "/guides/demand-card/"
   }
 ],
   "navGroups": [],
@@ -1083,7 +1097,8 @@
       {
         "label": "价格",
         "href": "/pricing/"
-      }
+      },
+      {"label": "需求卡片模板", "href": "/guides/demand-card/"}
     ]
   },
   {

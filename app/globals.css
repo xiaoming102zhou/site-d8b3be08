@@ -1633,3 +1633,18 @@ a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px
   .radar-slip-tools { position: sticky; top: 0; z-index: 2; }
   .radar-slip-text { font-size: 0.86rem; }
 }
+
+/* 指南页的空白模板：整段可复制的纯文本，换行按文案原样保留（纸张色沿用卡片纸片）。 */
+.doc-template {
+  margin: 0.9rem 0 0;
+  padding: 1rem 1.1rem;
+  background: #ece4cf;
+  color: var(--ink);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 44rem;
+}
