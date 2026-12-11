@@ -1026,7 +1026,7 @@ a:hover { color: #ffd264; }
   margin: 0.6rem 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--ink-2);
+  color: var(--text-muted);
 }
 
 .radar-output { display: grid; gap: 0.9rem; align-content: start; min-width: 0; }
