@@ -42,6 +42,7 @@ const primary = {
   toolExamplesTitle: "今天可以试的三个方向",
   toolExamplesHint: "点一下就是一次真实检索。",
   toolExamplesAgain: "换个方向再试",
+  toolExamplesCredit: "示例方向由本站自有整理，不来自外部授权素材。",
   toolLibrary: "卡片库共 {count} 张，每张都带社区名、发帖日期和原帖链接。",
   toolIdleTitle: "结果会落在这一栏",
   toolIdleBody: "左边写一个方向，或者选一个类目，按「检索」，这里会摊开命中的卡片和一张开工清单。",

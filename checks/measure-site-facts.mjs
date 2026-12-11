@@ -6,6 +6,8 @@
 // bad address, and the pricing contract is served while no checkout is offered
 // (no payment keys are bound). Prints one MEASURE line per question.
 
+import { readFileSync } from "node:fs";
+
 const BASE = (process.env.SHIPSITE_URL || "").replace(/\/+$/, "");
 if (!BASE) {
   console.error("SHIPSITE_URL is not set");
@@ -63,17 +65,41 @@ async function fetchText(path) {
   try {
     const sitemap = await fetchText("/sitemap.xml");
     const robots = await fetchText("/robots.txt");
-    const missing = ROUTES.filter((route) => {
-      const absolute = BASE + route;
-      return !sitemap.text.includes(absolute) && !(route !== "/" && sitemap.text.includes(absolute.replace(/\/$/, "")));
-    });
+    // The sitemap carries the site's public origin (NEXT_PUBLIC_SITE_URL), which is
+    // not necessarily the address this copy is served from (a dev Worker has its own
+    // host), so what it must list is the paths, not this host's absolute URLs.
+    const listed = new Set(
+      Array.from(sitemap.text.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)).map((match) => {
+        try {
+          return decodeURI(new URL(match[1]).pathname).replace(/\/+$/, "") || "/";
+        } catch {
+          return "";
+        }
+      }),
+    );
+    // The site declares per route whether it is indexed (lib/site-config.json):
+    // the sitemap must list exactly those, no more and no fewer, and every route
+    // (the noindexed legal pages included) stays reachable, which check 1 covers.
+    const config = JSON.parse(readFileSync("lib/site-config.json", "utf8"));
+    const norm = (path) => path.replace(/\/+$/, "") || "/";
+    const indexable = config.routes.filter((route) => route.index !== false).map((route) => norm(route.path));
+    const missing = indexable.filter((route) => !listed.has(route));
+    const stray = Array.from(listed).filter((route) => !indexable.includes(route));
+    const unreachable = ROUTES.filter((route) => !config.routes.some((entry) => norm(entry.path) === norm(route)));
     const hasSitemapLine = /sitemap:\s*https?:\/\//i.test(robots.text);
     measure(
-      "sitemap and robots list every route",
-      sitemap.status === 200 && robots.status === 200 && missing.length === 0 && hasSitemapLine,
-      ROUTES.length - missing.length,
+      "sitemap lists exactly the indexable routes",
+      sitemap.status === 200 &&
+        robots.status === 200 &&
+        missing.length === 0 &&
+        stray.length === 0 &&
+        unreachable.length === 0 &&
+        hasSitemapLine,
+      indexable.length - missing.length,
       "routes",
-      missing.length || !hasSitemapLine ? `missing ${missing.join(",")} robotsSitemap=${hasSitemapLine}` : "all listed",
+      missing.length || stray.length || unreachable.length || !hasSitemapLine
+        ? `missing ${missing.join(",")} stray ${stray.join(",")} routes-not-in-config ${unreachable.join(",")} robotsSitemap=${hasSitemapLine}`
+        : `${indexable.length} indexed of ${ROUTES.length} routes`,
     );
   } catch (error) {
     measure("sitemap and robots list every route", false, 0, "routes", error.message);
@@ -84,9 +110,12 @@ async function fetchText(path) {
 {
   try {
     const home = await fetchText("/");
-    const hooks = ['data-tool-input="query"', 'data-tool-input="category"', "data-tool-output"];
+    const hooks = ['data-capability="demand-radar-match"', 'data-tool-input="query"', 'data-tool-input="category"'];
     const missing = hooks.filter((hook) => !home.text.includes(hook));
-    measure("home html carries the tool hooks", missing.length === 0, hooks.length - missing.length, "hooks", missing.join(",") || "query, category, output");
+    // Nothing stands in for the result before the first search, so the server HTML
+    // carries the capability marker and the two inputs; the output hook is client
+    // state and is measured on the running page by checks/verify-live.mjs.
+    measure("home html carries the tool hooks", missing.length === 0, hooks.length - missing.length, "hooks", missing.join(", ") || "capability, query, category");
   } catch (error) {
     measure("home html carries the tool hooks", false, 0, "hooks", error.message);
   }

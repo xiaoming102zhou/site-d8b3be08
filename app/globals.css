@@ -761,6 +761,14 @@ a:hover { color: #ffd264; }
 .band-alt { background: var(--surface-alt); }
 .wrap { max-width: 1152px; margin: 0 auto; }
 @media (max-width: 1247px) { .wrap { padding-left: 1.5rem; padding-right: 1.5rem; } }
+/* A tinted band spans the viewport while its content keeps the site edge
+   (144px at 1440), so the tone step is full-bleed and no text touches a
+   painted edge. */
+.band.wrap {
+  max-width: none;
+  padding-left: max(1.5rem, calc((100% - 1152px) / 2));
+  padding-right: max(1.5rem, calc((100% - 1152px) / 2));
+}
 .section-guide { scroll-margin-top: 1.5rem; }
 .section-head { display: grid; gap: 0.55rem; margin: 0 0 1.75rem; }
 .section-head h2 { margin: 0; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.35; }
@@ -918,6 +926,7 @@ a:hover { color: #ffd264; }
 @media (max-width: 720px) {
   .band { padding: 2.25rem 0; }
   .wrap { padding-left: 1rem; padding-right: 1rem; }
+  .band.wrap { padding-left: 1rem; padding-right: 1rem; }
   .doc-head, .doc-body, .doc-layout, .doc-terms, .cookie-list, .price-head, .price-section { padding-left: 1rem; padding-right: 1rem; }
   .doc-page .page-end { padding-left: 1rem; padding-right: 1rem; }
   .cookie-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.2rem 0; }
@@ -1010,3 +1019,15 @@ a:hover { color: #ffd264; }
     scrollbar-color: var(--line-strong) transparent;
   }
 }
+
+/* The examples are the site editor's own directions: their credit line sits
+   under the list in small print, not as a second paragraph of the panel. */
+.radar-example-credit {
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.radar-output { display: grid; gap: 0.9rem; align-content: start; min-width: 0; }
+.radar-examples { min-width: 0; }

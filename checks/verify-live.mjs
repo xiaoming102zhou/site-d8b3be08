@@ -298,7 +298,16 @@ const browser = await engine.launch();
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 // The tool's copy button writes to the clipboard; without the permission a headless
 // browser reports the manual-selection fallback instead of exercising the real path.
-await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE }).catch(() => {});
+// WebKit knows neither clipboard permission name and rejects the whole context when
+// it is asked for them ("Unknown permission: clipboard-write" surfaced at newPage),
+// so only Chromium is granted them.
+if (BROWSER === "chromium") {
+  try {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  } catch {
+    /* without the permission the copy control still reports its fallback line */
+  }
+}
 const page = await context.newPage();
 watch(page);
 
@@ -340,9 +349,11 @@ if (BROWSER === "chromium") {
   });
   // A real phone grants clipboard access to the page when the button is pressed;
   // without it the headless context refuses the write and reports a false failure.
-  await phone
-    .grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE })
-    .catch(() => {});
+  try {
+    await phone.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  } catch {
+    /* the copy control falls back to its manual-selection line */
+  }
   await phone.addInitScript(() => {
     try {
       delete Navigator.prototype.gpu;

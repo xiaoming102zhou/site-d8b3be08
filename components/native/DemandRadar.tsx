@@ -86,6 +86,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="radar-example"
+              data-shipsite-example={example.query}
               onClick={() => runWith(example.query, example.category)}
             >
               <span className="radar-example-label">{example.label}</span>
@@ -94,6 +95,9 @@ export function DemandRadar({ t }: { t: UiStrings }) {
           </li>
         ))}
       </ul>
+      <p className="radar-example-credit" data-shipsite-example-credit>
+        {t.toolExamplesCredit}
+      </p>
     </div>
   );
 
@@ -174,6 +178,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
           </div>
         </form>
 
+        <div className="radar-output">
         <div className="radar-out" ref={outRef}>
           {state === "working" ? (
             <div className="radar-working" role="status" aria-live="polite">
@@ -199,7 +204,6 @@ export function DemandRadar({ t }: { t: UiStrings }) {
             <div className="radar-idle">
               <p className="radar-idle-title">{t.toolIdleTitle}</p>
               <p className="radar-panel-hint">{t.toolIdleBody}</p>
-              {examples}
               <p className="radar-panel-hint radar-library">{formatMessage(t.toolLibrary, { count: DEMAND_CARDS.length })}</p>
             </div>
           ) : null}
@@ -272,9 +276,17 @@ export function DemandRadar({ t }: { t: UiStrings }) {
                 </details>
               ) : null}
 
-              {examples}
             </div>
           ) : null}
+        </div>
+        {/*
+          The examples are mounted once, outside the state branches and outside
+          the result panel's scroll box: a visitor (and QA's real-use script,
+          which marks each button in the DOM) presses example 1, then example 2
+          — if the list were re-created when the result arrives, the marked
+          buttons would vanish under the pointer.
+        */}
+        {examples}
         </div>
       </div>
     </section>
