@@ -573,7 +573,10 @@ a:hover { color: #f7c355; }
 .ss-lead { color: var(--text-muted); font-size: 1.05rem; max-width: 68ch; }
 
 .ss-flow p { max-width: 70ch; color: var(--text); }
-.ss-flow a { color: var(--accent); }
+/* :where() keeps this at element weight: a link inside the flow that is written as the kit's
+   primary button must keep the button's ink, not be repainted accent-on-accent (404's 返回首页). */
+:where(.ss-flow) a { color: var(--accent); }
+.ss-primary:hover, .ss-primary:focus-visible { color: var(--on-accent); }
 
 .points-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .points-list > li { padding-left: 0; }
