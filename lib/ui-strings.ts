@@ -101,6 +101,7 @@ const primary = {
   docBackToTool: "回到需求雷达检索",
   docContactAction: "写信给我们",
   docTableChecked: "核对于 {date}",
+  docLastUpdated: "最后更新于 {date}",
   faqTitle: "常见问题",
   endTitle: "再筛一个方向",
   endBody: "换一个说法、换一个类目，看看今天还有哪些需求能开工。",

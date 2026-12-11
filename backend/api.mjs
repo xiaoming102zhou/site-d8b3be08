@@ -173,18 +173,26 @@ async function handleContact(request, env) {
 
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
 
+  // 契约：id 是 msg_ + 16 位十六进制，payload 是这条留言的 JSON，path 是它从哪一页发来。
+  const id =
+    "msg_" +
+    Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
+  const path = text(body.path, 300) || "/contact/";
+  const payload = JSON.stringify({
+    name,
+    email,
+    message,
+    topic,
+    user_agent: text(request.headers.get("user-agent"), 300),
+  });
+
   try {
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (created_at, email, name, topic, message, user_agent) VALUES (?, ?, ?, ?, ?, ?)",
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
     )
-      .bind(
-        new Date().toISOString(),
-        email,
-        name,
-        topic,
-        message,
-        text(request.headers.get("user-agent"), 300),
-      )
+      .bind(id, path, payload, new Date().toISOString())
       .run();
   } catch (error) {
     return json({ ok: false, error: "storage_failed" }, 500);

@@ -19,6 +19,8 @@ import { PricingPlans, type PlanCard } from "./PricingPlans";
 
 type PricingContent = {
   h1?: string;
+  /** 记在文案里的核对日期；页面上以「核对于 …」呈现给访客。 */
+  lastUpdated?: string;
   heroText?: string;
   sections?: CopySection[];
   faq?: FaqEntry[];
@@ -69,6 +71,13 @@ export default function PricingPage({ route, content, config }: Props) {
   const columns: string[] = table?.columns ?? [];
   const rows: string[][] = (table?.rows ?? []).map(cellsOf);
   const plansSection = sections.find((section) => section.id === "plans");
+  // 卡片只写这一档自己的那句话；额度细目归下面的对照表，同一件事不说两遍。
+  const cardSummaries =
+    (plansSection as { cardSummaries?: string[] } | undefined)?.cardSummaries ?? [];
+  const cardBullets = (column: number): string[] => {
+    const summary = cardSummaries[column - 1];
+    return summary ? [summary] : bulletsFor(rows, column);
+  };
   const state = t.planUnavailable;
 
   const nameFree = columns[1] ?? t.planFree;
@@ -80,7 +89,7 @@ export default function PricingPage({ route, content, config }: Props) {
     {
       id: "free",
       name: nameFree,
-      bullets: bulletsFor(rows, 1),
+      bullets: cardBullets(1),
       // 档名已经写着「免费」，大字价位写 $0，同一张卡上不再重复一个词。
       monthly: { headline: "$0" },
       yearly: { headline: "$0" },
@@ -90,7 +99,7 @@ export default function PricingPage({ route, content, config }: Props) {
       id: "pro",
       name: nameStarter,
       recommended: true,
-      bullets: bulletsFor(rows, 2),
+      bullets: cardBullets(2),
       monthly: {
         headline: PRICE.starter.intro,
         was: PRICE.starter.now,
@@ -107,7 +116,7 @@ export default function PricingPage({ route, content, config }: Props) {
     {
       id: "studio",
       name: nameStudio,
-      bullets: bulletsFor(rows, 3),
+      bullets: cardBullets(3),
       monthly: { headline: PRICE.studio.now, unit: t.planPerMonth },
       yearly: {
         headline: PRICE.studio.annualPerMonth,
@@ -119,7 +128,7 @@ export default function PricingPage({ route, content, config }: Props) {
     {
       id: "pack",
       name: namePack,
-      bullets: bulletsFor(rows, 4).filter((bullet) => !bullet.startsWith("计费周期")),
+      bullets: cardBullets(4),
       monthly: { headline: PRICE.pack, unit: t.planPerOnce },
       yearly: { headline: PRICE.pack, unit: t.planPerOnce },
       oneOff: true,
@@ -138,6 +147,13 @@ export default function PricingPage({ route, content, config }: Props) {
           {content.heroText ? (
             <p className="page-lede">
               <RichText text={content.heroText} />
+            </p>
+          ) : null}
+          {content.lastUpdated ? (
+            <p className="doc-meta">
+              <time dateTime={content.lastUpdated}>
+                {formatMessage(t.docLastUpdated, { date: content.lastUpdated })}
+              </time>
             </p>
           ) : null}
         </section>
