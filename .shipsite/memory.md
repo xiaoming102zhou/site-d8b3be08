@@ -19,6 +19,7 @@ _(none yet)_
 - 2026-12-11 · 首页的 composition 必须包含 faq 节点：冻结文案的 / 带一个 data-copy="faq" 的四问区块，而 frozen_sections 只列了 tool/how-it-works/what-you-get/limits，漏放 faq 会整段问答渲染不出，收尾的「再筛一个方向」也会跑到问答之前。 — why: copy/pages/home.html 的实际区块顺序是 opening→tool→how-it-works→what-you-get→limits→faq；route 的 section 清单与文案不完全一致，按清单搭树会丢区块。 (from run_67d900f1-6f1-design)
 
 ## Open issues
+- 2026-12-11 · shipsite_contact_messages must match the Worker's insert exactly: (id "msg_"+16hex, path default /contact/, payload JSON with name/email/message, created_at) — a differently-shaped table makes POST /api/_site/contact ans — why: The post-launch finding "contact submit stored no row" came back because the D1 table's columns did not match backend/api.mjs handleContact; migration 0005 rebuilds it and must stay applied to preview and production DB. (from run_4d72827e-de2)
 - 2026-12-11 · 本轮 render_draft 因站长 Cloudflare 浏览器当日额度用尽而无法出图（owner_browser_unavailable），首页首屏没有渲染稿；工程师须按 design_system.first_screen_brief 与 Components 章节搭首屏，不要等一张不存在的画。 — why: render_draft 返回 owner_browser_unavailable:daily_allowance_spent，重试同一代码也会被同一额度挡住；设计文档本身已通过 check_design。 (from run_e420dc9a-be6)
 
 ## Lessons
