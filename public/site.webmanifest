@@ -1,0 +1,16 @@
+{
+  "name": "需求雷达",
+  "short_name": "需求雷达",
+  "description": "在浏览器里输入一个方向，需求雷达从带原帖出处的需求卡片中筛出命中项，给出谁在痛、现在怎么凑合、现有工具缺哪一步、最小可做形态与第一批用户，并生成可复制的开工清单。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e2a24",
+  "theme_color": "#0e2a24",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

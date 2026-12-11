@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/refund-pro-monthly.svg",
+    "/images/entities/refund-pro-yearly.svg",
+    "/images/entities/refund-studio-monthly.svg",
+    "/images/entities/refund-studio-yearly.svg"
+  ],
+  "missing": []
+}
