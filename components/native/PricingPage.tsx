@@ -8,7 +8,7 @@
 // 价格取自定价合同：开工档首月 $9，之后 $19/月；年付 $190（折合 $15.83/月，省 $38）。
 // 工作室档 $49/月；年付 $490（折合 $40.83/月，省 $98）。单类目深度包 $39 一次。
 // 站点目前没有接支付通道（publicSalesAllowed=false），所以不放结账按钮，
-// 每张卡只给一行「这一档暂时不能在线购买」，另留写信的入口。
+// 「暂时不能在线购买」只在卡片下方说一次，并给出写信的入口。
 
 import type { ChromeConfig } from "../site/SiteChrome";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -78,7 +78,6 @@ export default function PricingPage({ route, content, config }: Props) {
     const summary = cardSummaries[column - 1];
     return summary ? [summary] : bulletsFor(rows, column);
   };
-  const state = t.planUnavailable;
 
   const nameFree = columns[1] ?? t.planFree;
   const nameStarter = columns[2] ?? "";
@@ -111,7 +110,6 @@ export default function PricingPage({ route, content, config }: Props) {
         unit: t.planPerMonth,
         note: `${formatMessage(t.planYearlyNote, { price: PRICE.starter.annual })}，${formatMessage(t.planSave, { amount: PRICE.starter.annualSave })}`,
       },
-      state,
     },
     {
       id: "studio",
@@ -123,7 +121,6 @@ export default function PricingPage({ route, content, config }: Props) {
         unit: t.planPerMonth,
         note: `${formatMessage(t.planYearlyNote, { price: PRICE.studio.annual })}，${formatMessage(t.planSave, { amount: PRICE.studio.annualSave })}`,
       },
-      state,
     },
     {
       id: "pack",
@@ -132,7 +129,6 @@ export default function PricingPage({ route, content, config }: Props) {
       monthly: { headline: PRICE.pack, unit: t.planPerOnce },
       yearly: { headline: PRICE.pack, unit: t.planPerOnce },
       oneOff: true,
-      state,
     },
   ];
 
@@ -185,6 +181,9 @@ export default function PricingPage({ route, content, config }: Props) {
                   switchLabel={`${t.planMonthly} / ${t.planYearly}`}
                   recommendedLabel={t.planRecommended}
                 />
+                <p className="plan-state">
+                  <RichText text={t.planUnavailable} />
+                </p>
               </section>
             );
           }

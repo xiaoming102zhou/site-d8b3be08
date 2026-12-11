@@ -412,32 +412,37 @@ a:hover { color: #f7c355; }
 .radar-panel-hint { margin: 0.2rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--text-muted); }
 .radar-library { margin-top: 0.9rem; }
 
+/* 示例方向是安静的备用入口，不是按钮：输入框旁只留「检索」一条主路，
+   三个示例并成一行带下划线的文字链接，点按区域仍不小于 24px。 */
 .radar-example-list {
   list-style: none;
   margin: 0.6rem 0 0;
   padding: 0;
-  display: grid;
-  gap: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1.15rem;
 }
 .radar-example {
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.55rem 0.8rem;
-  background: var(--surface);
-  color: var(--text);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-control);
+  gap: 0.35rem;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  border: 0;
+  border-radius: 0;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
-.radar-example:hover { background: var(--surface-raised); }
-.radar-example:active { background: #24564a; }
+.radar-example:hover { color: var(--text); }
+.radar-example:active { color: var(--accent); }
 .radar-example-cat { color: var(--secondary); font-size: 0.82rem; white-space: nowrap; }
 
 .radar-result { display: grid; gap: 1rem; animation: card-in 260ms var(--ease) both; }
@@ -1110,7 +1115,7 @@ a:hover { color: #f7c355; }
   border-radius: 50%;
   background: var(--accent);
 }
-.plan-state { margin: 0; padding-top: 0.75rem; font-size: 0.86rem; color: var(--text-muted); }
+.plan-state { margin: 1.15rem 0 0; padding-top: 0.75rem; font-size: 0.86rem; color: var(--text-muted); }
 .plan-state::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: 0.7rem; }
 
 /* ---------- pricing: the comparison table ---------- */
@@ -1166,7 +1171,7 @@ a:hover { color: #f7c355; }
 .radar-idle-title { margin: 0; font-family: var(--font-display); font-size: 1.05rem; color: var(--text); }
 .radar-working { display: grid; gap: 0.55rem; padding: 1.15rem 0 0.25rem; }
 .radar-cards-near { margin-top: 1rem; }
-.radar-example-label { font-weight: 600; }
+.radar-example-label { font-weight: 500; }
 .radar-card-date { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.82rem; }
 
 /* ---------- pricing at narrow widths ---------- */

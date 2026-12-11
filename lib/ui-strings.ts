@@ -90,7 +90,7 @@ const primary = {
   contactEmailPlaceholder: "you@example.com",
   contactMessage: "要问的事",
   contactMessagePlaceholder: "你卡在哪一步、想拿需求雷达做什么，写清楚我们好答到点上。",
-  planUnavailable: "这一档暂时不能在线购买",
+  planUnavailable: "三个付费档暂时都不能在线购买：想先开通、问额度或对不上账，[写信给需求雷达](/contact/) 说一句你要的档位，我们在回信里答清楚。",
   docRefund: "退款与取消",
 
   contactFormTitle: "写一封短信",
