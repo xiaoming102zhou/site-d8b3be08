@@ -2,7 +2,8 @@
 
 // 价格页的三张卡与月付/年付切换。
 // 两组价格都写在 HTML 里，切换只决定显示哪一组；没有支付通道时，
-// 每张卡底下给一行状态，不放一个点了没反应的结账按钮。
+// 「暂时不能在线购买」这件事由价格页在卡片下方说一次（.plan-state），
+// 每张卡不各说一遍，也不放一个点了没反应的结账按钮。
 
 import { useState } from "react";
 
@@ -22,7 +23,6 @@ export type PlanCard = {
   yearly: PlanPrice;
   /** 一次性买断的档（免费、深度包）：价格不随月付/年付切换，也不带另一组价。 */
   oneOff?: boolean;
-  state?: string;
 };
 
 type Props = {
@@ -89,7 +89,6 @@ export function PricingPlans({ plans, monthlyLabel, yearlyLabel, switchLabel, re
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
-              {plan.state ? <p className="plan-state">{plan.state}</p> : null}
             </article>
           );
         })}
