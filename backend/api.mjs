@@ -151,6 +151,175 @@ async function handleContact(request, env) {
 }
 
 // ---------------------------------------------------------------------------
+// the site's event record (owner-accounts.md, "Events")
+
+// A page's own step: lowercase, 2-40 characters. The same rule the site's
+// measurement kit uses, so an event the kit sends is one the record accepts.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+// Written by the Worker alone (the payment webhook, whose own rows are evs_ ids);
+// a browser never sends these, and the route refuses them.
+const RESERVED_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `evt_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function eventProps(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "{}";
+  const kept = {};
+  let count = 0;
+  for (const [key, raw] of Object.entries(value)) {
+    if (count >= 20 || !/^[a-z][a-z0-9_]{0,39}$/i.test(key)) continue;
+    if (typeof raw === "string") kept[key] = raw.slice(0, 300);
+    else if (typeof raw === "number" && Number.isFinite(raw)) kept[key] = raw;
+    else if (typeof raw === "boolean") kept[key] = raw;
+    else continue;
+    count += 1;
+  }
+  return JSON.stringify(kept).slice(0, 4000);
+}
+
+/** A row the Worker writes itself (a checkout, a purchase, a refund): evs_ + 16 lowercase hex. */
+function serverEventId() {
+  return (
+    "evs_" +
+    Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("")
+  );
+}
+
+/**
+ * The Worker's own measurement (owner-accounts.md, Events): checkout, purchase and refund are written
+ * here, at the moment they happen, never accepted from a browser. Test-mode payments write here too,
+ * marked test: true, so a QA row and a real buyer's row are told apart.
+ */
+async function recordServerEvent(env, name, path, props) {
+  if (!env.DB) return null;
+  const id = serverEventId();
+  let body = "{}";
+  try {
+    body = JSON.stringify(props && typeof props === "object" ? props : {}).slice(0, 1000);
+  } catch {
+    body = "{}";
+  }
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, sid, probe, occurred_at) VALUES (?, ?, ?, ?, NULL, 0, ?)",
+    )
+      .bind(id, name, path, body, new Date().toISOString())
+      .run();
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether the Worker already recorded this order's event: a webhook retry must not count twice. */
+async function serverEventSeen(env, name, order) {
+  if (!env.DB || !order) return false;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id FROM shipsite_events WHERE name = ? AND json_extract(props, '$.order') = ? LIMIT 1",
+    )
+      .bind(name, String(order))
+      .first();
+    return Boolean(row);
+  } catch {
+    return false;
+  }
+}
+
+/** A visit id, else a hash of the connecting address (never the address itself): the rate limit's key. */
+function visitorKey(request, sid) {
+  if (sid) return `sid:${sid}`;
+  const ip =
+    request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";
+  if (!ip) return "";
+  let h = 0x811c9dc5;
+  for (let i = 0; i < ip.length; i += 1) {
+    h ^= ip.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `ip:${h.toString(16)}`;
+}
+
+const EVENTS_PER_MINUTE = 120;
+
+/** One visitor (or one script) cannot flood the record: over the minute's budget the row is refused. */
+async function overEventRate(env, visitor) {
+  const window = new Date().toISOString().slice(0, 16);
+  try {
+    await env.DB.prepare(
+      "INSERT INTO event_rate (key, window, hits) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET hits = CASE WHEN event_rate.window = excluded.window THEN event_rate.hits + 1 ELSE 1 END, window = excluded.window",
+    )
+      .bind(visitor, window)
+      .run();
+    const row = await env.DB.prepare("SELECT hits, window FROM event_rate WHERE key = ?").bind(visitor).first();
+    return row?.window === window && Number(row?.hits ?? 0) > EVENTS_PER_MINUTE;
+  } catch {
+    return false;
+  }
+}
+
+/** The record is kept 90 days: older rows (and spent rate-limit rows) go as new ones arrive, on a 2% chance. */
+function pruneEvents(env) {
+  if (Math.random() > 0.02 || !env.DB) return;
+  const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60_000).toISOString();
+  const rateCutoff = new Date(Date.now() - 60 * 60_000).toISOString().slice(0, 16);
+  void env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+    .bind(cutoff)
+    .run()
+    .catch(() => {});
+  void env.DB.prepare("DELETE FROM event_rate WHERE window < ?")
+    .bind(rateCutoff)
+    .run()
+    .catch(() => {});
+}
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "invalid_json" }, 400);
+  }
+
+  const name = text(body?.name, 40);
+  if (!EVENT_NAME.test(name)) return json({ ok: false, error: "invalid_name" }, 400);
+  if (RESERVED_EVENTS.has(name)) return json({ ok: false, error: "reserved_name" }, 400);
+
+  const path = text(body?.path, 300) || "/";
+  const props = eventProps(body?.props);
+  const sid = /^[0-9a-f]{16}$/.test(text(body?.sid, 32)) ? text(body?.sid, 32) : null;
+  // An automated browser (the measurement kit marks it inside props) is nobody's visit:
+  // its row is kept for QA and never counted.
+  const probe = body?.probe === 1 || body?.props?.probe === 1 || request.headers.get("x-shipsite-qa-visit") ? 1 : 0;
+
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+
+  const visitor = visitorKey(request, sid);
+  if (visitor && (await overEventRate(env, visitor))) {
+    return json({ ok: false, error: "rate_limited" }, 429);
+  }
+
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, sid, probe, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(eventId(), name, path, props, sid, probe, new Date().toISOString())
+      .run();
+  } catch {
+    return json({ ok: false, error: "storage_failed" }, 500);
+  }
+
+  pruneEvents(env);
+  return json({ ok: true, stored: true });
+}
+
+// ---------------------------------------------------------------------------
 // account
 
 async function currentUser(request, env) {
@@ -421,6 +590,11 @@ function handleCheckout(request, env) {
       if (!response.ok) return seeOther("/pricing/?pay=failed");
       const session = await response.json();
       if (!session?.url) return seeOther("/pricing/?pay=failed");
+      // The checkout starts now, at the provider's hosted page: one row, written by the Worker.
+      await recordServerEvent(env, "checkout_started", "/pricing/", {
+        plan: tier,
+        test: !String(env.STRIPE_SECRET_KEY ?? "").includes("_live_"),
+      });
       return seeOther(session.url);
     })
     .catch(() => seeOther("/pricing/?pay=failed"));
@@ -475,6 +649,16 @@ async function handleWebhook(request, env) {
             .bind(String(object.subscription ?? object.id ?? ""), userId, tier, "active", amountUsd, now, now)
             .run();
         }
+      } else if (type === "charge.refunded" || type === "refund.created") {
+        const order = String(object?.payment_intent ?? object?.charge ?? object?.id ?? "");
+        if (!(await serverEventSeen(env, "refund", order))) {
+          await recordServerEvent(env, "refund", "/pricing/", {
+            plan: tier || text(object?.metadata?.shipsite_tier_id, 40) || "",
+            amount_usd: Number(object?.amount_refunded ?? object?.amount ?? 0) / 100,
+            order,
+            test: !String(env.STRIPE_SECRET_KEY ?? "").includes("_live_"),
+          });
+        }
       } else if (type === "customer.subscription.deleted") {
         await env.DB.prepare("UPDATE subscriptions SET status = 'cancelled', updated_at = ? WHERE id = ?")
           .bind(new Date().toISOString(), String(object.id ?? ""))
@@ -526,6 +710,7 @@ export async function handleApi(request, env) {
     if (method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
     return handleContact(request, env);
   }
+  if (path === "/api/_site/events") return handleEvents(request, env);
   if (path === "/api/auth/me") return handleMe(request, env);
   if (path === "/api/auth/config") return handleAuthConfig(env);
   if (path === "/api/auth/google/start") return handleGoogleStart(request, env);

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ALL_CATEGORIES, CATEGORIES, DEMAND_CARDS, EXAMPLE_DIRECTIONS } from "../../lib/features";
 import { matchDemand, type Hit, type MatchResult } from "../../lib/demand-match";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
 
 type ToolState = "idle" | "working" | "result";
 
@@ -334,7 +335,13 @@ function CardItem({ hit, t, index }: { hit: Hit; t: UiStrings; index: number }) 
           </div>
         </dl>
         <p className="radar-card-source">
-          <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer nofollow">
+          {/* 卡片被打开的那一刻（在结果里摊开五个字段之后，访客点开原帖去读原文）：card_open 就在这里报，
+              不在渲染时报。卡片详情页上线后触发点移到详情页，事件名与属性不变（prd.md 第 143 行）。 */}
+          <a
+            href={card.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            onClick={() => track("card_open", { card_id: card.id, from: "result" })}>
             {card.community} · {t.toolSource}
           </a>
           <span className="radar-card-date">
