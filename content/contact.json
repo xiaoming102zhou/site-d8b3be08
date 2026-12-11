@@ -1,68 +1,101 @@
 {
-  "title": "联系我们｜需求雷达",
-  "description": "结果看起来不对、想加一个类目、付费与账单问题，或想删除你的数据：在这里说明情况，我们按类处理并回复。",
-  "h1": "联系我们：说清一次检索里哪里不对",
-  "heroText": "这个站由一位独立开发者独自运营，所有来信都由本人读、本人回，通常一到两个工作日内答复。下面的表单是最快的联系方式，请写清你要解决的事。",
+  "title": "联系需求雷达：提交方向、报错与核验纠错",
+  "description": "写信给需求雷达：提交你的方向和类目、报告页面报错、指出卡片原帖或字段错处，或者问账单与数据删除。写清这几项，回复就能直接动手。",
+  "h1": "联系需求雷达：提交方向、报错与核验纠错",
+  "heroText": "下面每一项都写清了要带什么信息；照着写好，回信就能直接动手，不用来回追问。",
   "ctas": [
     {
-      "label": "回到检索框再试一次",
-      "href": "/",
+      "label": "看各档和价格",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "write-about",
-      "title": "可以写信说这些",
-      "body": "每一类消息需要的信息不一样，写全了才能一次处理完。",
+      "id": "what-to-write",
+      "title": "可以写什么",
+      "body": "四类消息各有各的写法，选最接近你情况的那一条。",
       "items": [
         {
-          "title": "检索结果看起来不对",
-          "body": "写下你输入的方向短语或类目，以及你原本以为会命中的卡片标题。我们按关键词把同一批卡片重跑一遍，告诉你命中逻辑与卡片出处。"
+          "title": "提交一个方向",
+          "body": "写你正在看的方向短语，例如「修车店的车辆状态」，再写你在找哪一类用户。类目名可以一起给，方便对照现有卡片。"
         },
         {
-          "title": "希望加一个类目或一条卡片",
-          "body": "给出原帖链接、发帖社区和贴出的日期，并写一句这条需求背后的痛点拆解。带原帖的补充会优先进入每日更新。"
+          "title": "报告页面问题",
+          "body": "写清浏览器与设备、你输入的方向短语、你看到的结果，以及你预期的结果。有截图更好，但截图里不要带密码或个人资料。"
         },
         {
-          "title": "付费、发票与取消",
-          "body": "附上订单号与结账邮箱。价格、额度与取消规则写在[价格与额度页](/pricing/)，退款与服务条款的退款条款里也有说明，来信时可以先对照一遍。"
+          "title": "核验纠错",
+          "body": "指出哪张卡片的哪一项对不上：卡片名、原帖链接，以及你看到的正确情况。原帖打不开也算一类，附上日期便于复现。"
         },
         {
-          "title": "隐私与删除",
-          "body": "想删除账户与保存过的导出记录，用结账或注册时的邮箱来信，说明要删的内容。删除的时限写在[隐私政策](/privacy/)里，来信时附上要删的清单名称最快。"
+          "title": "账单与数据",
+          "body": "购买日期、档位和你要办的事写在一起。删除请求写明账号邮箱，处理按 [隐私说明](/privacy/) 来。"
         }
       ]
     },
     {
-      "id": "not-here",
+      "id": "cannot-help",
       "title": "这里帮不上的事",
-      "body": "有几件事写信也得不到帮助，先说清楚，免得你等回复。",
-      "items": [
-        {
-          "title": "判断你的产品该不该做",
-          "body": "我们给出的是带原帖出处的卡片与清单，不替你评估团队能力、预算或市场。要验证一条需求，请按卡片里的原帖去问第一批用户。"
-        },
-        {
-          "title": "原帖本身的争议",
-          "body": "卡片只引用原帖，不参与社区里的讨论。帖子的删改、账号处罚这类问题请在对应社区处理。"
-        },
-        {
-          "title": "即时回复",
-          "body": "这里没有在线客服与电话支持，周末与节假日的来信会顺延到下一个工作日。"
-        }
-      ]
+      "body": "需求雷达不做代写商业计划、不推荐供应商，也不替你判断某个方向能不能做；这些结论要你自己拿卡片和原帖去核。"
+    },
+    {
+      "id": "how-to-send",
+      "title": "怎么发过来",
+      "body": "用本页的表单写，消息会留在需求雷达自己的站点后台，只有站点的维护者能读到。写清你要处理的事和你希望的结果，回信会提到你信里的原话。"
+    },
+    {
+      "id": "response",
+      "title": "多久回",
+      "body": "退款和扣费问题优先看，其余按收到顺序回，预售期内消息较多，回得慢一些；每封信都会收到回复。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "联系我们｜需求雷达",
-    "url": "https://site.example/contact/",
-    "inLanguage": "zh-CN",
-    "publisher": {
-      "@type": "Organization",
-      "name": "需求雷达"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/contact/#webpage",
+        "url": "https://site.example/contact/",
+        "name": "联系需求雷达：提交方向、报错与核验纠错",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "需求雷达",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#contact",
+        "url": "https://site.example/contact/",
+        "name": "联系需求雷达",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "需求雷达"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/contact/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "需求雷达",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "联系",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

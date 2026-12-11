@@ -2,12 +2,13 @@
 
 // 需求雷达 · 工具（在访客的浏览器里跑）
 //
-// 左边：方向短语 + 类目 + 一枚主动作；右边：结果栏。到达时右栏放三个真实方向，
-// 不放空结果框；检索后就地摊开命中卡片、页边重合度刻度和一张能复制的开工清单。
+// 左边：方向短语 + 类目 + 一枚主动作；结果落在右边，读数是档案柜的第一行：
+// 「命中 N 张卡片，其中证据 8/8 的有 M 张」，下面每条索引行带八格打孔条，
+// 展开是五件事和原帖链接；右侧一张纸色的开工清单，一键复制带走。
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ALL_CATEGORIES, CATEGORIES, DEMAND_CARDS, EXAMPLE_DIRECTIONS } from "../../lib/features";
-import { matchDemand, type Hit, type MatchResult } from "../../lib/demand-match";
+import { evidenceOf, matchDemand, type Hit, type MatchResult } from "../../lib/demand-match";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 type ToolState = "idle" | "working" | "result";
@@ -27,6 +28,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
   const uid = useId();
   const queryId = `${uid}-query`;
   const categoryId = `${uid}-category`;
+  const slipTitleId = `${uid}-slip`;
 
   const ready = query.trim().length > 0 || category !== ALL_CATEGORIES;
 
@@ -76,6 +78,11 @@ export function DemandRadar({ t }: { t: UiStrings }) {
     timers.current.push(window.setTimeout(() => setCopied("none"), 2800));
   }, [result]);
 
+  const fullEvidence = result?.hits.filter((hit) => {
+    const evidence = evidenceOf(hit.card);
+    return evidence.filled === evidence.total;
+  }).length ?? 0;
+
   const examples = (
     <div className="radar-examples">
       <h2 className="radar-panel-title">{state === "result" ? t.toolExamplesAgain : t.toolExamplesTitle}</h2>
@@ -103,7 +110,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
 
   return (
     <section
-      id="tool"
+      id="radar"
       className="radar"
       data-capability="demand-radar-match"
       data-operation="tool-spec"
@@ -126,7 +133,7 @@ export function DemandRadar({ t }: { t: UiStrings }) {
             <input
               ref={queryRef}
               id={queryId}
-              data-tool-input="query"
+              data-tool-input="direction"
               className="radar-input"
               type="text"
               name="query"
@@ -179,169 +186,189 @@ export function DemandRadar({ t }: { t: UiStrings }) {
         </form>
 
         <div className="radar-output">
-        <div className="radar-out" ref={outRef}>
-          {state === "working" ? (
-            <div className="radar-working" role="status" aria-live="polite">
-              <p className="radar-working-title">{t.toolRunning}</p>
-              <div
-                className="radar-progress"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-                aria-label={t.toolRunning}
-              >
-                <span className="radar-progress-fill" style={{ width: `${progress}%` }} />
+          <div className="radar-out" ref={outRef}>
+            {state === "working" ? (
+              <div className="radar-working" role="status" aria-live="polite">
+                <p className="radar-working-title">{t.toolRunning}</p>
+                <div
+                  className="radar-progress"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress}
+                  aria-label={t.toolRunning}
+                >
+                  <span className="radar-progress-fill" style={{ width: `${progress}%` }} />
+                </div>
+                <p className="radar-panel-hint">
+                  {formatMessage(t.toolProgress, { done: Math.round((progress / 100) * DEMAND_CARDS.length), total: DEMAND_CARDS.length })}
+                </p>
+                <p className="radar-panel-hint">{t.toolRunningHint}</p>
               </div>
-              <p className="radar-panel-hint">
-                {formatMessage(t.toolProgress, { done: Math.round((progress / 100) * DEMAND_CARDS.length), total: DEMAND_CARDS.length })}
-              </p>
-              <p className="radar-panel-hint">{t.toolRunningHint}</p>
-            </div>
-          ) : null}
+            ) : null}
 
-          {state === "idle" ? (
-            <div className="radar-idle">
-              <p className="radar-idle-title">{t.toolIdleTitle}</p>
-              <p className="radar-panel-hint">{t.toolIdleBody}</p>
-              <p className="radar-panel-hint radar-library">{formatMessage(t.toolLibrary, { count: DEMAND_CARDS.length })}</p>
-            </div>
-          ) : null}
+            {state === "idle" ? (
+              <div className="radar-idle">
+                <p className="radar-idle-title">{t.toolIdleTitle}</p>
+                <p className="radar-panel-hint">{t.toolIdleBody}</p>
+                <p className="radar-panel-hint radar-library">{formatMessage(t.toolLibrary, { count: DEMAND_CARDS.length })}</p>
+              </div>
+            ) : null}
 
-          {state === "result" && result ? (
-            <div className="radar-result" data-tool-output>
-              <div className="radar-result-head">
+            {state === "result" && result ? (
+              <div className="radar-result" data-tool-output>
                 {result.kind === "hit" ? (
-                  <p className="radar-result-count">
-                    {result.category && result.category !== ALL_CATEGORIES
-                      ? formatMessage(t.toolResultCategory, { category: result.category, count: result.hits.length })
-                      : formatMessage(t.toolResultHits, { count: result.hits.length })}
-                  </p>
+                  <>
+                    <div className="radar-readout">
+                      <p className="radar-readout-text" data-readout>
+                        {formatMessage(t.toolEvidenceLine, { count: result.hits.length, full: fullEvidence })}
+                      </p>
+                      <PunchStrip filled={fullEvidence && result.hits.length ? 8 : 0} label={formatMessage(t.toolEvidenceStamp, { filled: fullEvidence && result.hits.length ? 8 : 0 })} />
+                    </div>
+                    {result.category && result.category !== ALL_CATEGORIES ? (
+                      <p className="radar-panel-hint">{formatMessage(t.toolResultCategoryNote, { category: result.category })}</p>
+                    ) : null}
+
+                    <div className="radar-result-grid">
+                      <ol className="radar-index">
+                        {result.hits.map((hit, index) => (
+                          <IndexRow key={hit.card.id} hit={hit} t={t} defaultOpen={index === 0} />
+                        ))}
+                      </ol>
+
+                      {result.plan ? (
+                        <aside className="radar-slip" aria-labelledby={slipTitleId}>
+                          <p className="radar-slip-kicker">{t.toolPlanKicker}</p>
+                          <h3 id={slipTitleId} className="radar-slip-title">{t.toolPlanTitle}</h3>
+                          <p className="radar-slip-hint">{t.toolPlanHint}</p>
+                          <pre className="radar-slip-text">{result.plan}</pre>
+                          <button
+                            type="button"
+                            className="radar-copy"
+                            onClick={copyPlan}
+                            aria-live="polite"
+                          >
+                            {copied === "ok" ? t.toolCopied : t.toolCopy}
+                          </button>
+                          <p className="radar-copy-status" role="status" aria-live="polite">
+                            {copied === "ok" ? t.toolCopied : copied === "fail" ? t.toolCopyFailed : ""}
+                          </p>
+                        </aside>
+                      ) : null}
+                    </div>
+                  </>
                 ) : (
                   <div className="radar-empty">
-                    <p className="radar-result-count">{t.toolNoMatchTitle}</p>
+                    <div className="radar-readout">
+                      <p className="radar-readout-text">{t.toolNoMatchTitle}</p>
+                    </div>
                     <p className="radar-panel-hint">
                       {result.nearest.length
                         ? formatMessage(t.toolNoMatchBody, { categories: result.adjacent.join("、"), count: result.nearest.length })
                         : t.toolNoMatchEmpty}
                     </p>
+
+                    {result.adjacent.length ? (
+                      <ul className="radar-chips" aria-label={t.toolCategoryLabel}>
+                        {result.adjacent.map((name) => (
+                          <li key={name}>
+                            <button type="button" className="radar-chip" onClick={() => runWith(query, name)}>
+                              {name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+
+                    {result.nearest.length ? (
+                      <>
+                        <h3 className="radar-panel-title radar-near-title">{t.toolNearestTitle}</h3>
+                        <ol className="radar-index radar-index-near">
+                          {result.nearest.map((hit) => (
+                            <IndexRow key={hit.card.id} hit={hit} t={t} defaultOpen={false} />
+                          ))}
+                        </ol>
+                      </>
+                    ) : null}
                   </div>
                 )}
-                {result.plan ? (
-                  <div className="radar-copy-row">
-                    <button type="button" className="radar-copy" onClick={copyPlan}>{t.toolCopy}</button>
-                    <p className="radar-copy-status" role="status" aria-live="polite">
-                      {copied === "ok" ? t.toolCopied : copied === "fail" ? t.toolCopyFailed : ""}
-                    </p>
-                  </div>
-                ) : null}
               </div>
-
-              {result.category && result.category !== ALL_CATEGORIES ? (
-                <p className="radar-panel-hint">{formatMessage(t.toolResultCategoryNote, { category: result.category })}</p>
-              ) : null}
-
-              {result.hits.length ? (
-                <>
-                  <div className="radar-lead">
-                    <p className="radar-lead-label">{t.toolCardShapeLead}</p>
-                    <p className="radar-lead-shape">{result.hits[0].card.shape}</p>
-                    <p className="radar-lead-meta">
-                      {result.hits[0].card.title} · {result.hits[0].card.community} · {result.hits[0].card.postedAt}
-                    </p>
-                  </div>
-                  <ol className="radar-cards">
-                    {result.hits.map((hit) => (
-                      <CardItem key={hit.card.id} hit={hit} t={t} index={result.hits.indexOf(hit) + 1} />
-                    ))}
-                  </ol>
-                </>
-              ) : null}
-
-              {result.nearest.length ? (
-                <ol className="radar-cards radar-cards-near">
-                  {result.nearest.map((hit) => (
-                    <CardItem key={hit.card.id} hit={hit} t={t} index={result.nearest.indexOf(hit) + 1} />
-                  ))}
-                </ol>
-              ) : null}
-
-              {result.plan ? (
-                <details className="radar-plan">
-                  <summary>
-                    <span className="radar-plan-title">{t.toolPlanTitle}</span>
-                  </summary>
-                  <p className="radar-panel-hint">{t.toolPlanHint}</p>
-                  <pre className="radar-plan-text">{result.plan}</pre>
-                </details>
-              ) : null}
-
-            </div>
-          ) : null}
-        </div>
-        {/*
-          The examples are mounted once, outside the state branches and outside
-          the result panel's scroll box: a visitor (and QA's real-use script,
-          which marks each button in the DOM) presses example 1, then example 2
-          — if the list were re-created when the result arrives, the marked
-          buttons would vanish under the pointer.
-        */}
-        {examples}
+            ) : null}
+          </div>
+          {/*
+            The examples are mounted once, outside the state branches and outside
+            the result panel's scroll box: a visitor (and QA's real-use script,
+            which marks each button in the DOM) presses example 1, then example 2
+            — if the list were re-created when the result arrives, the marked
+            buttons would vanish under the pointer.
+          */}
+          {examples}
         </div>
       </div>
     </section>
   );
 }
 
-function CardItem({ hit, t, index }: { hit: Hit; t: UiStrings; index: number }) {
-  const { card } = hit;
+/** 八格打孔条：亮的是这张卡已经核过的证据格。 */
+function PunchStrip({ filled, label }: { filled: number; label: string }) {
   return (
-    <li className="radar-card">
-      <div className="radar-rail" aria-hidden="true">
-        <span className="radar-rail-index">{index}</span>
-        <span className="radar-rail-ticks">
-          {[0, 1, 2, 3, 4].map((tick) => (
-            <span key={tick} className="radar-rail-tick" data-on={tick < hit.ticks ? "1" : "0"} />
-          ))}
-        </span>
-        <span className="radar-rail-date">{card.postedAt.slice(5)}</span>
-      </div>
-      <div className="radar-card-body">
-        <div className="radar-card-head">
-          <h3 className="radar-card-title">{card.title}</h3>
-          <span className="radar-card-cat">{card.category}</span>
-        </div>
-        <dl className="radar-facts">
-          <div>
-            <dt>{t.fieldPain}</dt>
-            <dd>{card.pain}</dd>
-          </div>
-          <div>
-            <dt>{t.fieldWorkaround}</dt>
-            <dd>{card.workaround}</dd>
-          </div>
-          <div>
-            <dt>{t.fieldGap}</dt>
-            <dd>{card.gap}</dd>
-          </div>
-          <div>
-            <dt>{t.fieldShape}</dt>
-            <dd>{card.shape}</dd>
-          </div>
-          <div>
-            <dt>{t.fieldUsers}</dt>
-            <dd>{card.users}</dd>
-          </div>
-        </dl>
-        <p className="radar-card-source">
-          <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer nofollow">
-            {card.community} · {t.toolSource}
-          </a>
-          <span className="radar-card-date">
-            {card.postedAt} · {formatMessage(t.toolObserved, { date: card.observedAt })}
+    <span className="radar-punch" role="img" aria-label={label}>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((hole) => (
+        <span key={hole} className="radar-hole" data-on={hole < filled ? "1" : "0"} />
+      ))}
+    </span>
+  );
+}
+
+function IndexRow({ hit, t, defaultOpen }: { hit: Hit; t: UiStrings; defaultOpen: boolean }) {
+  const { card } = hit;
+  const evidence = evidenceOf(card);
+  return (
+    <li className="radar-index-item">
+      <details className="radar-index-card" open={defaultOpen}>
+        <summary className="radar-index-summary">
+          <PunchStrip filled={evidence.filled} label={formatMessage(t.toolPunchLabel, { filled: evidence.filled })} />
+          <span className="radar-index-main">
+            <span className="radar-index-title">{card.title}</span>
+            <span className="radar-index-meta">
+              <span>{card.community}</span>
+              <span>{card.postedAt}</span>
+              <span className="radar-index-cat">{card.category}</span>
+            </span>
           </span>
-        </p>
-      </div>
+        </summary>
+        <div className="radar-index-body">
+          <dl className="radar-facts">
+            <div>
+              <dt>{t.fieldPain}</dt>
+              <dd>{card.pain}</dd>
+            </div>
+            <div>
+              <dt>{t.fieldWorkaround}</dt>
+              <dd>{card.workaround}</dd>
+            </div>
+            <div>
+              <dt>{t.fieldGap}</dt>
+              <dd>{card.gap}</dd>
+            </div>
+            <div>
+              <dt>{t.fieldShape}</dt>
+              <dd>{card.shape}</dd>
+            </div>
+            <div>
+              <dt>{t.fieldUsers}</dt>
+              <dd>{card.users}</dd>
+            </div>
+          </dl>
+          <div className="radar-index-foot">
+            <a className="radar-post-link" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {t.toolPostLink}：{card.community}
+            </a>
+            <span className="radar-grade">{formatMessage(t.toolEvidenceStamp, { filled: evidence.filled })}</span>
+            <span className="radar-observed">{formatMessage(t.toolObserved, { date: card.observedAt })}</span>
+          </div>
+        </div>
+      </details>
     </li>
   );
 }

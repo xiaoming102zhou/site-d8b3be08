@@ -31,6 +31,20 @@ export type MatchResult = {
   libraryCount: number;
 };
 
+/**
+ * 一张卡在打孔条上亮几格（共 8 格）：五件事各一格、原帖一格、社区与日期一格、观察日期一格。
+ * 页面的读数「证据 8/8 的有几张」就是数这里满格的卡片，不另编等级。
+ */
+export function evidenceOf(card: DemandCard): { filled: number; total: number } {
+  const total = 8;
+  const facts = [card.pain, card.workaround, card.gap, card.shape, card.users];
+  let filled = facts.filter((value) => Boolean(value && value.trim())).length;
+  if (card.sourceUrl) filled += 1;
+  if (card.community && card.postedAt) filled += 1;
+  if (card.observedAt) filled += 1;
+  return { filled, total };
+}
+
 const PUNCT = /[\s\u3000，。、？！：；,.?!:;'"“”‘’（）()《》〈〉「」【】\[\]\-—–~·…/\\]/g;
 
 function normalize(value: string): string {

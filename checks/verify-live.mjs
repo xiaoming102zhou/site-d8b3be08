@@ -73,7 +73,7 @@ async function noOverflow(page, width, label) {
   return size.scrollWidth;
 }
 
-const QUERY = 'input[data-tool-input="query"]';
+const QUERY = 'input[data-tool-input="direction"], input[data-tool-input="query"]';
 const CATEGORY = 'select[data-tool-input="category"]';
 const SUBMIT = "button.radar-submit";
 const OUTPUT = "[data-tool-output]";
@@ -101,7 +101,7 @@ async function runHomeFlows(page, label) {
     await page.waitForTimeout(250);
     const alert = await page.locator('[role="alert"], .radar-error, .radar-form-error').innerText().catch(() => "");
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") ?? "");
-    assert(alert.trim().length > 0 || focused === "query", "a press on the not-ready button neither says why nor moves focus to the input");
+    assert(alert.trim().length > 0 || focused === "direction" || focused === "query", "a press on the not-ready button neither says why nor moves focus to the input");
     return `${wording} → ${alert.trim().slice(0, 40) || "focus on query"}`;
   });
 
@@ -114,7 +114,7 @@ async function runHomeFlows(page, label) {
     await out.waitFor({ timeout: 15000 });
     const text = await out.innerText();
     assert(/电商运营/.test(text), "the result does not name the category that was chosen");
-    assert(/原帖链接/.test(text), "the result has no source links");
+    assert(/原帖/.test(text), "the result has no source links");
     assert(/开工清单/.test(text), "the result has no working plan");
     const links = await out.locator('a[href^="http"]').count();
     assert(links > 0, "no card carries a source link");
@@ -132,13 +132,13 @@ async function runHomeFlows(page, label) {
     assert(/修车|车辆状态|车主/.test(text), "no card speaks about the direction that was typed");
     assert(/最小可做形态/.test(text), "a hit card has no minimal shape");
     assert(/第一批用户在哪/.test(text), "a hit card has no first-user field");
-    const cards = await out.locator(".radar-card").count();
+    const cards = await out.locator(".radar-index-item, .radar-card").count();
     assert(cards > 0, "no cards were rendered");
 
-    // the details control opens the plan the copy button copies
+    // a details control (when the plan is folded) opens the plan the copy button copies
     const summary = page.locator("details.radar-plan > summary").first();
-    await summary.click();
-    const plan = await page.locator("pre.radar-plan-text").first().innerText();
+    if ((await summary.count()) > 0) await summary.click();
+    const plan = await page.locator("pre.radar-slip-text, pre.radar-plan-text").first().innerText();
     assert(plan.trim().length > 30, `the working plan is empty (${plan.length})`);
     assert(/修车|车辆状态|车主/.test(plan), "the plan does not name the direction");
     return `${cards} cards · plan ${plan.length} chars`;
@@ -203,7 +203,7 @@ async function runHomeFlows(page, label) {
       await out.waitFor({ timeout: 15000 });
       const boxes = await page.evaluate(() => {
         const selectors = [
-          'input[data-tool-input="query"]',
+          'input[data-tool-input="direction"], input[data-tool-input="query"]',
           'select[data-tool-input="category"]',
           "button.radar-submit",
           "[data-tool-output]",

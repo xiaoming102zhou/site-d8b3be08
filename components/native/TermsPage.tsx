@@ -6,9 +6,8 @@
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { ChromeConfig } from "../site/SiteChrome";
-import { RichText } from "./RichText";
 import { PageShell } from "./PageShell";
-import { CopySectionView, DocToc, type CopySection } from "./DocParts";
+import { CopySectionView, DocHead, type CopySection } from "./DocParts";
 
 type Props = {
   route: { path: string };
@@ -30,21 +29,16 @@ export default function TermsPage({ route, content, config }: Props) {
   return (
     <PageShell config={config} activePath={route.path}>
       <main id="main" className="page-main doc-page">
-        <header className="doc-head">
-          <h1>{c.h1}</h1>
-          <p>
-            <RichText text={c.heroText} />
-          </p>
-          <nav className="doc-jump" aria-label={t.docTocLabel}>
-            <ul>
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
+        <DocHead h1={c.h1} heroText={c.heroText} />
+        <nav className="doc-jump" aria-label={t.docTocLabel}>
+          <ul>
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{section.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="doc-terms">
           {sections.map((section) => (

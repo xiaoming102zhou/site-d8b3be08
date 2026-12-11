@@ -1,8 +1,8 @@
 {
-  "/brand/logo.svg": {
-    "src": "/images/derived/share/brand/logo.e03e88a8.1200x630.png",
+  "/images/first-directions.png": {
+    "src": "/images/derived/share/first-directions.a94bd68d.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "e03e88a85832f4d7fc037343f906caace84af5e05141d628966bd5f4875d8eb4"
+    "sha": "a94bd68d75c80b34e87080862dfa397bd3590406915b3b389c74efdfab83e631"
   }
 }

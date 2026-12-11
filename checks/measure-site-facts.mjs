@@ -110,12 +110,12 @@ async function fetchText(path) {
 {
   try {
     const home = await fetchText("/");
-    const hooks = ['data-capability="demand-radar-match"', 'data-tool-input="query"', 'data-tool-input="category"'];
+    const hooks = ['data-capability="demand-radar-match"', 'data-tool-input="direction"', 'data-tool-input="category"'];
     const missing = hooks.filter((hook) => !home.text.includes(hook));
     // Nothing stands in for the result before the first search, so the server HTML
     // carries the capability marker and the two inputs; the output hook is client
     // state and is measured on the running page by checks/verify-live.mjs.
-    measure("home html carries the tool hooks", missing.length === 0, hooks.length - missing.length, "hooks", missing.join(", ") || "capability, query, category");
+    measure("home html carries the tool hooks", missing.length === 0, hooks.length - missing.length, "hooks", missing.join(", ") || "capability, direction, category");
   } catch (error) {
     measure("home html carries the tool hooks", false, 0, "hooks", error.message);
   }

@@ -1031,3 +1031,565 @@ a:hover { color: #ffd264; }
 
 .radar-output { display: grid; gap: 0.9rem; align-content: start; min-width: 0; }
 .radar-examples { min-width: 0; }
+
+/* ---------- inner page heads ---------- */
+
+.page-head { padding-top: 2.25rem; padding-bottom: 0.25rem; display: grid; gap: 0.9rem; }
+.page-head h1 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.28; }
+.page-lede { margin: 0; max-width: 64ch; color: var(--text-muted); font-size: 1.05rem; line-height: 1.78; text-wrap: pretty; }
+.page-lede a { color: var(--text); }
+
+/* ---------- pricing: switch ---------- */
+
+.plan-wrap { display: grid; gap: 1.15rem; }
+.plan-switch {
+  display: inline-flex;
+  justify-self: start;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  background: var(--surface-alt);
+  border-radius: 999px;
+}
+.plan-switch-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+.plan-switch-btn:hover { background: var(--surface-raised); color: var(--text); }
+.plan-switch-btn:active { background: var(--line); color: var(--text); }
+.plan-switch-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.plan-switch-btn[aria-pressed="true"]:hover { background: #f7c355; color: var(--on-accent); }
+.plan-switch-btn[aria-pressed="true"]:active { background: #d89a18; color: var(--on-accent); }
+
+/* ---------- pricing: the tier cards ---------- */
+
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; align-items: stretch; }
+.plan-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  min-width: 0;
+}
+.plan-card--lead { background: var(--surface-raised); padding-top: 1.6rem; }
+.plan-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.plan-name { margin: 0; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.3; }
+.plan-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  line-height: 1.5;
+}
+.plan-price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+.plan-price-main { font-family: var(--font-display); font-size: 2.5rem; line-height: 1.08; color: var(--text); }
+.plan-price-was { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.plan-price-unit { font-size: 0.95rem; color: var(--text-muted); }
+.plan-alt { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--text-muted); }
+.plan-note { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); }
+.plan-bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.93rem; line-height: 1.6; }
+.plan-bullets li { display: grid; grid-template-columns: 0.85rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.plan-bullets li::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: 0.62rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.plan-state { margin: 0; padding-top: 0.75rem; font-size: 0.86rem; color: var(--text-muted); }
+.plan-state::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: 0.7rem; }
+
+/* ---------- pricing: the comparison table ---------- */
+
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.35rem 0.35rem 0.5rem;
+}
+.compare-table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.93rem; line-height: 1.55; }
+.compare-table caption { text-align: left; padding: 0.7rem 0.9rem 0.4rem; color: var(--text-muted); font-size: 0.88rem; }
+.compare-table th, .compare-table td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; }
+.compare-table thead th {
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.compare-table tbody th { font-weight: 600; color: var(--text); }
+.compare-table tbody tr + tr > * { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.compare-table .compare-rowhead { color: var(--text-muted); }
+
+/* ---------- pricing: trust + closing links ---------- */
+
+.trust-band .section-lead { max-width: 72ch; }
+.trust-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.4rem; margin: 1.35rem 0 0; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.text-link:hover { color: var(--accent); }
+
+/* ---------- contact form submit ---------- */
+
+.contact-submit { justify-self: start; }
+
+/* ---------- documents: the narrow column variant ---------- */
+
+.doc-layout-narrow { display: grid; gap: 1.5rem; max-width: 100%; }
+
+/* ---------- tool states that had no look yet ---------- */
+
+.radar-idle { display: grid; gap: 0.5rem; padding: 1.15rem 0 0.25rem; }
+.radar-idle-title { margin: 0; font-family: var(--font-display); font-size: 1.05rem; color: var(--text); }
+.radar-working { display: grid; gap: 0.55rem; padding: 1.15rem 0 0.25rem; }
+.radar-cards-near { margin-top: 1rem; }
+.radar-example-label { font-weight: 600; }
+.radar-card-date { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.82rem; }
+
+/* ---------- pricing at narrow widths ---------- */
+
+@media (min-width: 1080px) {
+  .plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plan-price-main { font-size: 2.2rem; }
+}
+@media (max-width: 1079px) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .plan-switch { justify-self: stretch; }
+  .plan-switch-btn { flex: 1 1 0; }
+  .page-head { padding-top: 1.5rem; }
+}
+
+/* --- prose links carry an underline (axe link-in-text-block) --- */
+:where(p, li, dd) a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a.button-primary, a.button-secondary, .plan-switch-btn, .doc-link { text-decoration: none; }
+/* --- a phone shows a table caption as a block, never a squeezed table-caption --- */
+@media (max-width: 700px) {
+  .doc-table caption { display: block; width: auto; text-align: left; }
+}
+/* --- footer smallprint reads at body size --- */
+.chrome-footer-note { font-size: 0.95rem; line-height: 1.65; }
+/* --- the radar frame is the one painted box; its output is not a second card --- */
+.radar-out { background: transparent; box-shadow: none; }
+
+/* ---------- doc head: the page's name, then the question it answers ---------- */
+
+.doc-head h1 { max-width: 30ch; }
+.doc-h1-sub {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--font-text);
+  font-size: 0.5em;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- home: the three steps beside the page's one picture ---------- */
+
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.home-figure { margin: 0; }
+.home-figure-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+.home-figure-frame img { display: block; width: 100%; height: auto; }
+.home-figure-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface-alt);
+  opacity: 0.26;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.home-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+@media (max-width: 860px) {
+  .home-split { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+/* ------------------------------------------------------------------
+   需求雷达 · 结果栏（档案卡）与首页首屏
+   档案柜的语言：每张卡片是一张带八格打孔条的索引卡，
+   读数是柜子第一行的计数，开工清单是压在旁边的纸单。
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f4efe2;
+  --paper-line: #d8cfb8;
+  --ink: #16241d;
+  --ink-muted: #4c5c52;
+}
+
+/* 首页：一行标题 + 工具，工具就是首屏 */
+.home-stage {
+  display: grid;
+  gap: 1.1rem;
+  padding-block: clamp(1.1rem, 2.4vw, 2rem) clamp(2rem, 4vw, 3.4rem);
+  align-content: start;
+}
+
+.home-stage > h1 {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* 工具下面才是导语 */
+.home-opening { padding-block: clamp(1.6rem, 3vw, 2.6rem); }
+.home-lede {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* 页眉标记与手机菜单的三道杠 */
+.chrome-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--surface-raised);
+  padding: 2px;
+}
+.chrome-menu-bars {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+  vertical-align: middle;
+}
+.chrome-menu-bars::before,
+.chrome-menu-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+}
+.chrome-menu-bars::before { top: -5px; }
+.chrome-menu-bars::after { top: 5px; }
+
+/* 问答收尾：一句话 + 回工具 */
+.home-faq .faq-list { margin-top: 1rem; }
+.faq-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+  margin-top: 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.faq-end p { margin: 0; color: var(--text-muted); }
+
+/* ---- 读数：档案柜第一行 ---- */
+.radar-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.radar-readout-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 八格打孔条 ---- */
+.radar-punch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  flex: none;
+}
+.radar-hole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9c0a9;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.radar-hole[data-on="1"] { background: var(--accent); box-shadow: none; }
+
+/* ---- 结果：索引行 + 纸单 ---- */
+.radar-result-grid {
+  display: grid;
+  gap: 1.2rem;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .radar-result-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
+}
+
+.radar-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.radar-index-item { min-width: 0; }
+
+.radar-index-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  border: 1px solid var(--paper-line);
+  overflow: hidden;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+.radar-index-card:hover { border-color: #b9ae95; }
+.radar-index-card[open] { border-color: #a89c80; }
+
+.radar-index-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.radar-index-summary::-webkit-details-marker { display: none; }
+.radar-index-summary::marker { content: ""; }
+.radar-index-summary:hover { background: #efe8d6; }
+.radar-index-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.radar-index-card[open] .radar-index-summary { background: #ece4cf; }
+
+.radar-index-main { display: grid; gap: 0.15rem; min-width: 0; }
+.radar-index-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.radar-index-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.radar-index-cat {
+  color: #2f6b56;
+  font-weight: 600;
+}
+
+.radar-index-body {
+  padding: 0.2rem 0.85rem 0.9rem;
+  border-top: 1px solid var(--paper-line);
+}
+.radar-index-body .radar-facts { margin-top: 0.7rem; }
+.radar-index-body .radar-facts dt {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+.radar-index-body .radar-facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.radar-index-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--paper-line);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.radar-post-link {
+  color: #1f5d49;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.radar-post-link:hover { color: #14402f; }
+.radar-grade,
+.radar-observed { white-space: nowrap; }
+
+/* ---- 开工清单：压在旁边的纸单 ---- */
+.radar-slip {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  border: 1px solid var(--paper-line);
+  padding: 0.95rem 1rem 1rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+@media (min-width: 980px) {
+  .radar-slip { position: sticky; top: 1rem; }
+}
+.radar-slip-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.radar-slip-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.radar-slip-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.radar-slip-text {
+  margin: 0.2rem 0 0;
+  padding: 0.7rem 0.75rem;
+  background: #ece4cf;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 15rem;
+  overflow: auto;
+}
+.radar-copy {
+  appearance: none;
+  margin-top: 0.2rem;
+  min-height: 44px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #1f5d49;
+  background: #1f5d49;
+  color: #f7f3e7;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+.radar-copy:hover { background: #14402f; border-color: #14402f; }
+.radar-copy:active { background: #0d2f22; transform: translateY(1px); }
+.radar-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.radar-copy-status {
+  margin: 0;
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  color: #1f5d49;
+}
+
+/* ---- 没命中：相邻类目 + 最近的卡片 ---- */
+.radar-empty { display: grid; gap: 0.8rem; }
+.radar-chips {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.radar-chip {
+  appearance: none;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--secondary);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.radar-chip:hover { background: var(--accent-soft); color: var(--text); }
+.radar-chip:active { background: var(--accent); color: var(--target-ink, #12211b); }
+.radar-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.radar-near-title { margin-top: 0.4rem; }
+.radar-index-near { margin-top: 0.2rem; }
+
+/* 手机：读数和卡片都铺满，纸单不粘住 */
+@media (max-width: 719px) {
+  .radar-readout { gap: 0.5rem; }
+  .radar-readout-text { font-size: 1.02rem; }
+  .radar-index-summary { padding: 0.55rem 0.65rem; gap: 0.55rem; }
+  .radar-index-body { padding-inline: 0.65rem; }
+  .radar-slip { position: static; }
+  .radar-slide { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-index-card,
+  .radar-copy,
+  .radar-chip { transition: none; }
+}

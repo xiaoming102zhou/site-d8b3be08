@@ -1,207 +1,315 @@
 // 需求雷达 · 价格与额度
 //
-// 访客来这里只为一个问题：免费够不够用，不够的话升到哪一档。
-// 所以首屏就是三档并排的价格与额度，下面一张额度对比表，再下面是什么时候该升，
-// 最后是计费与退款的问答。卖的是每月导出与简报类目，不是检索次数。
+// 访客来这儿只问一件事：免费够不够，不够该升哪一档。
+// 首屏是四栏并排：免费 / 开工档（推荐）/ 工作室档 / 单类目深度包；
+// 月付年付一个开关切换，两组价都在 HTML 里。往下按 content.pricing.sections
+// 的顺序摊开：对照表、问答、放心下单的保证——区块顺序跟着文案阵列走。
+//
+// 价格取自定价合同：开工档首月 $9，之后 $19/月；年付 $190（折合 $15.83/月，省 $38）。
+// 工作室档 $49/月；年付 $490（折合 $40.83/月，省 $98）。单类目深度包 $39 一次。
+// 站点目前没有接支付通道（publicSalesAllowed=false），所以不放结账按钮，
+// 每张卡只给一行「这一档暂时不能在线购买」，另留写信的入口。
 
-import type { PageContent } from "../../lib/content";
 import type { ChromeConfig } from "../site/SiteChrome";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { RichText } from "./RichText";
-import { PageShell } from "./PageShell";
-import {
-  CopyTable,
-  FaqList,
-  cellsOf,
-  visibleCtas,
-  type CopySection,
-  type FaqEntry,
-} from "./DocParts";
-
-type Props = {
-  route: { path: string };
-  content: PageContent;
-  config: ChromeConfig & { publicSalesAllowed?: boolean };
-};
+import { FaqList, cellsOf, type CopySection, type FaqEntry } from "./DocParts";
+import { PricingPlans, type PlanCard } from "./PricingPlans";
 
 type PricingContent = {
-  h1: string;
-  heroText: string;
-  ctas?: { label: string; href: string; primary?: boolean; action?: string; product?: string }[];
-  sections: CopySection[];
+  h1?: string;
+  heroText?: string;
+  sections?: CopySection[];
   faq?: FaqEntry[];
 };
 
-type Plan = {
-  name: string;
-  summary: string;
-  headline: string;
-  headlineUnit: string;
-  was: string | null;
-  note: string;
-  facts: { label: string; value: string }[];
-  featured: boolean;
+type Props = {
+  route: { path: string };
+  content: PricingContent;
+  config: ChromeConfig & { publicSalesAllowed?: boolean };
 };
 
-function parsePlan(section: CopySection): Plan[] {
-  const rows = section.table?.rows ?? [];
-  const findRow = (needle: string) => rows.find((row) => (cellsOf(row)[0] ?? "").includes(needle));
-  const monthlyRow = findRow("月付");
-  const annualRow = findRow("年付");
-  const factRows = rows.filter((row) => {
-    const label = cellsOf(row)[0] ?? "";
-    return !label.includes("月付") && !label.includes("年付");
-  });
+// 定价合同里的价与额度（与 content/pricing.json 的正文一致）。
+const PRICE = {
+  starter: {
+    intro: "$9",
+    now: "$19",
+    annual: "$190",
+    annualPerMonth: "$15.83",
+    annualSave: "$38",
+  },
+  studio: {
+    now: "$49",
+    annual: "$490",
+    annualPerMonth: "$40.83",
+    annualSave: "$98",
+  },
+  pack: "$39",
+};
 
-  return (section.items ?? []).map((item, index) => {
-    const parts = (item.title ?? "").split(" · ");
-    const name = parts[0] ?? "";
-    const monthly = (monthlyRow ? cellsOf(monthlyRow)[index + 1] : undefined) ?? "";
-    const annual = (annualRow ? cellsOf(annualRow)[index + 1] : undefined) ?? "";
-    const numbers = monthly.match(/\d+/g) ?? [];
-    const regular = numbers.length > 1 ? numbers[0] : numbers[0];
-    const intro = numbers.length > 1 ? numbers[numbers.length - 1] : numbers[0];
-    const hasIntro = numbers.length > 1 && intro !== regular;
+const OMIT = new Set(["不含", "—", "-", ""]);
 
-    const annualNumber = Number((annual.match(/\d+/) ?? [])[0] ?? "");
-    const yearlySaving =
-      annualNumber > 0 && regular ? Number(regular) * 12 - annualNumber : 0;
-
-    return {
-      name,
-      summary: item.body ?? "",
-      headline: `$${hasIntro ? intro : regular ?? "0"}`,
-      headlineUnit: hasIntro ? `首月，之后 $${regular}/月` : regular === "0" ? "一直免费" : "每月",
-      was: hasIntro ? `$${regular}/月` : null,
-      note: annualNumber
-        ? `年付 $${annualNumber}/年${yearlySaving > 0 ? `，比按月付少 $${yearlySaving}` : ""}`
-        : "",
-      facts: factRows.map((row) => ({
-        label: cellsOf(row)[0] ?? "",
-        value: cellsOf(row)[index + 1] ?? "—",
-      })),
-      featured: name.includes("深度"),
-    };
-  });
+/** 从对照表的一列里取这个档真正拿到的额度，行名 + 数值，逐条。 */
+function bulletsFor(rows: string[][], column: number): string[] {
+  return rows
+    .map((cells) => [cells[0], cells[column]] as const)
+    .filter(([, value]) => typeof value === "string" && !OMIT.has(value))
+    .map(([label, value]) => `${label}：${value}`);
 }
 
 export default function PricingPage({ route, content, config }: Props) {
-  const c = content as unknown as PricingContent;
-  const t = uiStringsFor(config.language ?? "zh");
-  const salesOpen = config.publicSalesAllowed === true;
-  const sections = c.sections ?? [];
+  const t = uiStringsFor(config.language ?? "zh-CN");
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
+  const comparison = sections.find((section) => section.id === "comparison");
+  const table = comparison?.table;
+  const columns: string[] = table?.columns ?? [];
+  const rows: string[][] = (table?.rows ?? []).map(cellsOf);
   const plansSection = sections.find((section) => section.id === "plans");
-  const plans = plansSection ? parsePlan(plansSection) : [];
-  const compare = sections.find((section) => section.id === "comparison");
-  const faqSection = sections.find((section) => section.id === "faq");
-  const ctas = visibleCtas(c.ctas, salesOpen);
-  const freeCta = ctas.find((cta) => !cta.action);
+  const state = t.planUnavailable;
+
+  const nameFree = columns[1] ?? t.planFree;
+  const nameStarter = columns[2] ?? "";
+  const nameStudio = columns[3] ?? "";
+  const namePack = columns[4] ?? "";
+
+  const plans: PlanCard[] = [
+    {
+      id: "free",
+      name: nameFree,
+      bullets: bulletsFor(rows, 1),
+      monthly: { headline: nameFree },
+      yearly: { headline: nameFree },
+      oneOff: true,
+    },
+    {
+      id: "pro",
+      name: nameStarter,
+      recommended: true,
+      bullets: bulletsFor(rows, 2),
+      monthly: {
+        headline: PRICE.starter.intro,
+        was: PRICE.starter.now,
+        unit: t.planPerMonth,
+        note: `${formatMessage(t.planIntro, { price: PRICE.starter.intro })}，${formatMessage(t.planThen, { price: PRICE.starter.now })}`,
+      },
+      yearly: {
+        headline: PRICE.starter.annualPerMonth,
+        unit: t.planPerMonth,
+        note: `${formatMessage(t.planYearlyNote, { price: PRICE.starter.annual })}，${formatMessage(t.planSave, { amount: PRICE.starter.annualSave })}`,
+      },
+      state,
+    },
+    {
+      id: "studio",
+      name: nameStudio,
+      bullets: bulletsFor(rows, 3),
+      monthly: { headline: PRICE.studio.now, unit: t.planPerMonth },
+      yearly: {
+        headline: PRICE.studio.annualPerMonth,
+        unit: t.planPerMonth,
+        note: `${formatMessage(t.planYearlyNote, { price: PRICE.studio.annual })}，${formatMessage(t.planSave, { amount: PRICE.studio.annualSave })}`,
+      },
+      state,
+    },
+    {
+      id: "pack",
+      name: namePack,
+      bullets: bulletsFor(rows, 4).filter((bullet) => !bullet.startsWith("计费周期")),
+      monthly: { headline: PRICE.pack, unit: t.planPerOnce },
+      yearly: { headline: PRICE.pack, unit: t.planPerOnce },
+      oneOff: true,
+      state,
+    },
+  ];
+
+  let faqRendered = false;
 
   return (
-    <PageShell config={config} activePath={route.path}>
-    <main id="main" className="page-main">
-      <header className="doc-head price-head">
-        <h1>{c.h1}</h1>
-        <p>
-          <RichText text={c.heroText} />
-        </p>
-        {freeCta ? (
-          <div className="price-actions">
-            <a className="button-primary" href={freeCta.href}>
-              {freeCta.label}
-            </a>
-          </div>
-        ) : null}
-      </header>
+    <>
+      <SiteHeader config={config} activePath={route.path} />
+      <main id="main" className="page-main">
+        <section className="page-head wrap" aria-labelledby="page-title">
+          <h1 id="page-title">{content.h1}</h1>
+          {content.heroText ? (
+            <p className="page-lede">
+              <RichText text={content.heroText} />
+            </p>
+          ) : null}
+        </section>
 
-      <div className="doc-body">
-        {plans.length > 0 ? (
-          <section id="plans" aria-labelledby="plans-title" className="price-section">
-            <div className="section-head">
-              <h2 id="plans-title">{plansSection?.title}</h2>
-              {plansSection?.body ? (
-                <p className="section-lead">
-                  <RichText text={plansSection.body} />
+        {sections.map((section, index) => {
+          const band = `band wrap${index % 2 === 1 ? " band-alt" : ""}`;
+
+          if (section.id === "plans") {
+            return (
+              <section
+                key={section.id}
+                className={band}
+                id="plans"
+                data-section="plans"
+                aria-labelledby="plans-title"
+              >
+                <div className="section-head">
+                  <h2 id="plans-title">{section.title}</h2>
+                  {section.body ? (
+                    <p className="section-lead">
+                      <RichText text={section.body} />
+                    </p>
+                  ) : null}
+                </div>
+                <PricingPlans
+                  plans={plans}
+                  monthlyLabel={t.planMonthly}
+                  yearlyLabel={t.planYearly}
+                  switchLabel={`${t.planMonthly} / ${t.planYearly}`}
+                  recommendedLabel={t.planRecommended}
+                />
+              </section>
+            );
+          }
+
+          if (section.id === "comparison" && table) {
+            return (
+              <section
+                key={section.id}
+                className={band}
+                id="comparison"
+                data-section="comparison"
+                aria-labelledby="comparison-title"
+              >
+                <div className="section-head">
+                  <h2 id="comparison-title">{section.title}</h2>
+                  {section.body ? (
+                    <p className="section-lead">
+                      <RichText text={section.body} />
+                    </p>
+                  ) : null}
+                </div>
+                <div className="table-scroll">
+                  <table className="compare-table">
+                    {table.caption ? <caption>{table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {columns.map((column, cellIndex) => (
+                          <th
+                            key={column}
+                            scope="col"
+                            className={cellIndex === 0 ? "compare-rowhead" : undefined}
+                          >
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((cells) => (
+                        <tr key={cells[0]}>
+                          {cells.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th key={cellIndex} scope="row">
+                                {cell}
+                              </th>
+                            ) : (
+                              <td key={cellIndex} data-label={columns[cellIndex] ?? ""}>
+                                {cell}
+                              </td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            );
+          }
+
+          if (section.id === "faq") {
+            if (!faq.length) return null;
+            faqRendered = true;
+            return (
+              <section
+                key={section.id}
+                className={band}
+                id="faq"
+                data-section="faq"
+                aria-labelledby="faq-title"
+              >
+                <FaqList faq={faq} title={section.title || t.faqTitle} />
+              </section>
+            );
+          }
+
+          if (section.id === "trust") {
+            return (
+              <section
+                key={section.id}
+                className={`${band} trust-band`}
+                id="trust"
+                data-section="trust"
+                aria-labelledby="trust-title"
+              >
+                <div className="section-head">
+                  <h2 id="trust-title">{section.title}</h2>
+                  {section.body ? (
+                    <p className="section-lead">
+                      <RichText text={section.body} />
+                    </p>
+                  ) : null}
+                </div>
+                <p className="trust-links">
+                  <a className="button-primary" href="/contact/">
+                    {t.docContactAction}
+                  </a>
+                  <a className="text-link" href="/refund/">
+                    {t.docRefund}
+                  </a>
                 </p>
-              ) : null}
-            </div>
-            <div className="price-grid">
-              {plans.map((plan) => (
-                <article
-                  className="price-card"
-                  key={plan.name}
-                  data-featured={plan.featured ? "true" : "false"}
-                >
-                  <h3 className="price-name">{plan.name}</h3>
-                  <p className="price-amount">
-                    {plan.headline}
-                    <span>{plan.headlineUnit}</span>
+              </section>
+            );
+          }
+
+          return (
+            <section
+              key={section.id}
+              className={band}
+              id={section.id}
+              data-section={section.id}
+              aria-labelledby={`${section.id}-title`}
+            >
+              <div className="section-head">
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                {section.body ? (
+                  <p className="section-lead">
+                    <RichText text={section.body} />
                   </p>
-                  {plan.was ? <p className="price-was">原价 <s>{plan.was}</s></p> : null}
-                  {plan.note ? <p className="price-note">{plan.note}</p> : null}
-                  {plan.summary ? (
-                    <p className="price-summary">
-                      <RichText text={plan.summary} />
-                    </p>
-                  ) : null}
-                  <ul className="price-facts">
-                    {plan.facts.map((fact) => (
-                      <li key={fact.label}>
-                        <span className="price-fact-value">{fact.value}</span>
-                        <span className="price-fact-label">{fact.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-            {!salesOpen ? <p className="price-paused">{t.planUnavailable}</p> : null}
-            {plansSection?.table ? (
-              <CopyTable table={plansSection.table} checkedLabel={t.docTableChecked} />
-            ) : null}
-          </section>
-        ) : null}
-
-        {compare ? (
-          <section id={compare.id} aria-labelledby={`${compare.id}-title`} className="price-section">
-            <div className="section-head">
-              <h2 id={`${compare.id}-title`}>{compare.title}</h2>
-              {compare.body ? (
-                <p className="section-lead">
-                  <RichText text={compare.body} />
-                </p>
+                ) : null}
+              </div>
+              {section.items?.length ? (
+                <ul className="points-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>
+                        <RichText text={item.body ?? ""} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               ) : null}
-            </div>
-            <ul className="points-list">
-              {(compare.items ?? []).map((item, index) => (
-                <li key={index}>
-                  {item.title ? <h3>{item.title}</h3> : null}
-                  {item.body ? (
-                    <p>
-                      <RichText text={item.body} />
-                    </p>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
+            </section>
+          );
+        })}
+
+        {!faqRendered && faq.length ? (
+          <section className="band wrap" id="faq" data-section="faq" aria-labelledby="faq-title">
+            <FaqList faq={faq} title={t.faqTitle} />
           </section>
         ) : null}
-
-        {faqSection ? (
-          <FaqList faq={c.faq ?? []} title={faqSection.title} />
-        ) : (
-          <FaqList faq={c.faq ?? []} title={t.faqTitle} />
-        )}
-
-        <div className="page-end">
-          <h2>{t.endTitle}</h2>
-          <p>{t.endBody}</p>
-          <a className="button-primary" href="/#tool">
-            {t.endAction}
-          </a>
-        </div>
-      </div>
-    </main>
-    </PageShell>
+      </main>
+      <SiteFooter config={config} />
+    </>
   );
 }

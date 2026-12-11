@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T15:46:05.439Z",
+  "assets": {
+    "/images/first-directions.png": {
+      "path": "/images/first-directions.png",
+      "width": 1880,
+      "height": 1223,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A desk at night with warm lighting. A person's hands write in a notebook. A calculator, scattered papers, and a cup are visible.",
+      "subjectTags": [
+        "desk",
+        "writing",
+        "hands",
+        "calculator",
+        "papers",
+        "warm-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-11T15:46:05.439Z",
+      "sourceEtag": "8a145962d69e283b5e9d7d97d869b113"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-11T15:46:05.439Z"
+  }
+}

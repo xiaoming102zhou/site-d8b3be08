@@ -1,9 +1,17 @@
 {
   "available": [
-    "/images/entities/refund-pro-monthly.svg",
-    "/images/entities/refund-pro-yearly.svg",
-    "/images/entities/refund-studio-monthly.svg",
-    "/images/entities/refund-studio-yearly.svg"
+    "/images/first-directions.png",
+    "/images/vision-manifest.json",
+    "/images/entities/issue-daily-2026-10-21-coding-agent-context.svg",
+    "/images/entities/issue-daily-2026-10-13-postman-regression.svg",
+    "/images/entities/issue-daily-2026-08-20-ai-ui.svg",
+    "/images/entities/issue-daily-2026-10-13-agent-corrections.svg",
+    "/images/entities/issue-daily-2026-10-10-webpush.svg",
+    "/images/entities/card-field-need.svg",
+    "/images/entities/card-field-who.svg",
+    "/images/entities/card-field-gap.svg",
+    "/images/entities/card-field-mvp.svg",
+    "/images/entities/card-field-audience.svg"
   ],
   "missing": []
 }

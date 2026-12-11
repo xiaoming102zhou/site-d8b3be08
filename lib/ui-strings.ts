@@ -37,7 +37,7 @@ const primary = {
   toolResultCategory: "类目「{category}」命中 {count} 张卡片",
   toolResultCategoryNote: "类目已筛到「{category}」，方向短语只用来排序。",
   toolNoMatchTitle: "没有命中的卡片",
-  toolNoMatchBody: "这个方向在库里还没有卡片。相邻类目里最接近的几张落在这里：{categories}。按类目再筛一遍，或者换一个相邻的说法。",
+  toolNoMatchBody: "还没有这类卡片：这个方向在库里没有收录。相邻类目里最接近的几张落在这里：{categories}。按类目再筛一遍，或者换一个相邻的说法。",
   toolNoMatchEmpty: "这个方向在库里还没有卡片，也没有足够接近的卡片。换一个相邻的说法，或者从类目里选一个。",
   toolExamplesTitle: "今天可以试的三个方向",
   toolExamplesHint: "点一下就是一次真实检索。",
@@ -57,6 +57,13 @@ const primary = {
   toolCopyFailed: "没能写入剪贴板，请手动选取上面的清单。",
   toolPrivacy: "检索在你这台设备上完成，方向短语不上传、不写日志。",
   toolRerun: "再筛一次",
+  toolEvidenceLine: "命中 {count} 张卡片，其中证据 8/8 的有 {full} 张",
+  toolEvidenceStamp: "证据 {filled}/8",
+  toolPunchLabel: "证据 {filled}/8 格，共 8 格",
+  toolCardOpenLabel: "展开五件事",
+  toolPostLink: "原帖",
+  toolNearestTitle: "最接近的三张",
+  toolPlanKicker: "今天的单子",
 
   // ---- card fields ----
   fieldPain: "谁在痛",
@@ -82,6 +89,7 @@ const primary = {
   contactMessage: "要问的事",
   contactMessagePlaceholder: "你卡在哪一步、想拿需求雷达做什么，写清楚我们好答到点上。",
   planUnavailable: "这一档暂时不能在线购买",
+  docRefund: "退款与取消",
 
   contactFormTitle: "写一封短信",
   contactAsideTitle: "可以写信说这些",
@@ -106,6 +114,8 @@ const primary = {
   planThen: "之后 {price}/月",
   planYearlyNote: "按年 {price} 一次付清",
   planSave: "省 {amount}",
+  planRecommended: "推荐档",
+  planPerOnce: "/ 一次",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

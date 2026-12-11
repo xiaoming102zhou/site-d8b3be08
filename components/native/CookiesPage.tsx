@@ -8,7 +8,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { ChromeConfig } from "../site/SiteChrome";
 import { RichText } from "./RichText";
 import { PageShell } from "./PageShell";
-import { CopyTable, type CopySection } from "./DocParts";
+import { CopyTable, DocHead, type CopySection } from "./DocParts";
 
 type Props = {
   route: { path: string };
@@ -30,12 +30,7 @@ export default function CookiesPage({ route, content, config }: Props) {
   return (
     <PageShell config={config} activePath={route.path}>
       <main id="main" className="page-main doc-page">
-        <header className="doc-head">
-          <h1>{c.h1}</h1>
-          <p>
-            <RichText text={c.heroText} />
-          </p>
-        </header>
+        <DocHead h1={c.h1} heroText={c.heroText} />
 
         <div className="cookie-list">
           {sections.map((section) => (

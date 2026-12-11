@@ -33,6 +33,29 @@ export function cellsOf(row: CopyRow): string[] {
   return Object.values(row).filter((value): value is string => typeof value === "string");
 }
 
+/**
+ * 文档页的头部：h1 在冒号处断成「页名 + 它回答的问题」两行。
+ * 文字与内容文件一字不差（冒号留在第一行），只是让长标题在中文里断得好看。
+ */
+export function DocHead({ h1, heroText }: { h1: string; heroText?: string }) {
+  const at = h1.search(/[：:]/);
+  const main = at > 0 ? h1.slice(0, at + 1) : h1;
+  const sub = at > 0 ? h1.slice(at + 1) : "";
+  return (
+    <header className="doc-head">
+      <h1>
+        {main}
+        {sub ? <span className="doc-h1-sub">{sub}</span> : null}
+      </h1>
+      {heroText ? (
+        <p>
+          <RichText text={heroText} />
+        </p>
+      ) : null}
+    </header>
+  );
+}
+
 export function CopyTable({
   table,
   checkedLabel,
@@ -65,7 +88,15 @@ export function CopyTable({
                     {cell}
                   </th>
                 ) : (
-                  <td key={cellIndex}>{cell}</td>
+                  <td key={cellIndex}>
+                    {/^https?:\/\//.test(cell) ? (
+                      <a href={cell} target="_blank" rel="noopener noreferrer nofollow">
+                        {cell}
+                      </a>
+                    ) : (
+                      cell
+                    )}
+                  </td>
                 ),
               )}
             </tr>
