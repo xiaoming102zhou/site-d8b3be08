@@ -37,7 +37,16 @@ export function cellsOf(row: CopyRow): string[] {
  * 文档页的头部：h1 在冒号处断成「页名 + 它回答的问题」两行。
  * 文字与内容文件一字不差（冒号留在第一行），只是让长标题在中文里断得好看。
  */
-export function DocHead({ h1, heroText }: { h1: string; heroText?: string }) {
+export function DocHead({
+  h1,
+  heroText,
+  lastUpdated,
+}: {
+  h1: string;
+  heroText?: string;
+  /** 页面内容里记录的更新日期：有就渲染「最后更新于 …」，措辞取自 ui-strings。 */
+  lastUpdated?: { dateTime: string; text: string };
+}) {
   const at = h1.search(/[：:]/);
   const main = at > 0 ? h1.slice(0, at + 1) : h1;
   const sub = at > 0 ? h1.slice(at + 1) : "";
@@ -50,6 +59,11 @@ export function DocHead({ h1, heroText }: { h1: string; heroText?: string }) {
       {heroText ? (
         <p>
           <RichText text={heroText} />
+        </p>
+      ) : null}
+      {lastUpdated ? (
+        <p className="doc-meta">
+          <time dateTime={lastUpdated.dateTime}>{lastUpdated.text}</time>
         </p>
       ) : null}
     </header>

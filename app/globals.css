@@ -952,11 +952,19 @@ a:hover { color: #f7c355; }
   .cookie-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.2rem 0; }
   .doc-table-wrap { overflow-x: visible; }
   .doc-table { min-width: 0; }
-  .doc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* 表头在堆叠布局里只留给读屏：整段裁掉，但不参与堆叠（否则 th 会被压成一条竖排窄条）。 */
+  .doc-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .doc-table,
   .doc-table tbody,
   .doc-table tr,
-  .doc-table th,
+  .doc-table tbody th,
   .doc-table td { display: block; width: 100%; }
   .doc-table tr { padding: 0.9rem 0; }
   .doc-table tbody th { padding: 0 0 0.35rem; border-bottom: 0; font-size: 1rem; }
