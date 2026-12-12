@@ -53,14 +53,14 @@ export default function ContactPage({ route, content, config }: Props) {
               <CopySections sections={c.sections ?? []} checkedLabel={t.docTableChecked} />
             </aside>
           </div>
+        </div>
 
-          <div className="page-end">
-            <h2>{t.endTitle}</h2>
-            <p>{t.endBody}</p>
-            <a className="button-primary" href="/#tool">
-              {t.endAction}
-            </a>
-          </div>
+        <div className="page-end">
+          <h2>{t.endTitle}</h2>
+          <p>{t.endBody}</p>
+          <a className="button-primary" href="/#tool">
+            {t.endAction}
+          </a>
         </div>
       </main>
     </PageShell>
