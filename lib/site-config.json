@@ -6,655 +6,315 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "需求雷达：输入一个中文方向，拿到能开工的需求卡片",
-    "description": "免费输入一个方向，浏览器里立刻匹配带原帖的需求卡片：谁在痛、现有工具缺哪一步、最小可做形态与第一批用户在哪，一键复制开工清单。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "首页",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "be71148195920eeb87a86b68465bc82d7a1c0bb5dc34e192f7a1c0af7abc3eeb",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:1bb854050fbbfa8fd163dea5b4405eee90d0e6c80b4583c380e5d72b96803501",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "需求雷达价格：卡片与清单免费，深度数据按需订阅",
-    "description": "需求雷达免费给出命中的需求卡片和可复制的开工清单；需要按类目深度核验时，选开工档、工作室档或单类目深度包，随时可取消。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a6c755b060354553b989786f011383594120b51565cc9322b8ead8251e80650d",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:dd0cf918939edac43a2940ba220876fa570e7b6d73c8ea2502b309b02fd291d5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "需求雷达退款与取消：预售期随时可退，订阅一键取消",
-    "description": "需求雷达的取消与退款规则：订阅一键取消、取消后额度用到付费期结束、预售期订阅可退、深度包附一次重交付，以及怎么把申请发过来。",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "退款与取消",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b5db48b36145d50deb9f782ed3239dd26de82a00cff15b9bb19f79a1a5177a5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f497d2e61a9b23b6b1fbbe5f6bbf3517889cf09854fb018afab7949775d36e3e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系需求雷达：提交方向、报错与核验纠错",
-    "description": "写信给需求雷达：提交你的方向和类目、报告页面报错、指出卡片原帖或字段错处，或者问账单与数据删除。写清这几项，回复就能直接动手。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ffbe0c0663c65d00f63a4cadc6d7bd69a6a26a8dc5df02b3144886cb2b44001a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:77c18e384b59aed47c77dc5abf1849a0f31838bc7be80d7ab89d8ff5f758730c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "需求雷达隐私说明：只做聚合统计，不存你的输入",
-    "description": "需求雷达在你的浏览器里完成匹配，不存你输入的方向短语，不把内容发给外部服务；站点只统计被搜方向的大致次数，收藏只留在本机。",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "隐私",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "53420abdae1f618cafa6cd43aca81fca10b98ae4526ca78527c5a5f0377abcc4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:95d075a24877cf739b540e1e644cff126143a6ef027628fede21847938a801d6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "需求雷达使用条款：卡片、清单与预售期的规则",
-    "description": "需求雷达的使用条款：一张需求卡片要填哪几项才算能用，卡片与原帖怎么引用，预售期的付费与取消，以及本站与各社区平台无隶属关系。",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1d748034f4b6e04871c37385eb38ba5560af160cd0cb5c1d74b8645f6b339645",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:83d5f7697c5cedc9f0d284ab082d70508e141569b35d9c3609d28188577989ee",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "需求雷达 Cookie 与本地存储：只存你收藏的卡片",
-    "description": "需求雷达只在你的浏览器里存你收藏的卡片，方向短语与生成的清单不写 Cookie、不上传；广告 Cookie、跨站追踪与第三方分析脚本一律不用。",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f2a2851f0d1aa02caf24ab8143c61e3e807132b3ec742df9027f9231743cf5a9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4897899be71ecddbe42fe4568d01682efd87774f35aebbd9b10e5cc09e5d2b17",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/guides/demand-card/",
-    "contentKey": "guides-demand-card",
-    "title": "需求卡片模板：可复制格式、字段清单与填写检查",
-    "description": "照着填就能用的需求卡片模板：先看一张卡片必须有的字段，再复制空白格式，用一张真实卡片逐字段对照。原帖链接、发帖日期、观察日期怎么记，填完自己先问哪三个问题，什么时候该复核或丢掉这张卡，最后把它放回检索里比对同类。",
-    "index": true,
-    "canonical": "/guides/demand-card/",
-    "navLabel": "需求卡片模板",
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "需求雷达：输入一个中文方向，拿到能开工的需求卡片",
+      "description": "免费输入一个方向，浏览器里立刻匹配带原帖的需求卡片：谁在痛、现有工具缺哪一步、最小可做形态与第一批用户在哪，一键复制开工清单。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "be71148195920eeb87a86b68465bc82d7a1c0bb5dc34e192f7a1c0af7abc3eeb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:1bb854050fbbfa8fd163dea5b4405eee90d0e6c80b4583c380e5d72b96803501",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "需求雷达价格：卡片与清单免费，深度数据按需订阅",
+      "description": "需求雷达免费给出命中的需求卡片和可复制的开工清单；需要按类目深度核验时，选开工档、工作室档或单类目深度包，随时可取消。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a6c755b060354553b989786f011383594120b51565cc9322b8ead8251e80650d",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:dd0cf918939edac43a2940ba220876fa570e7b6d73c8ea2502b309b02fd291d5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "需求雷达退款与取消：预售期随时可退，订阅一键取消",
+      "description": "需求雷达的取消与退款规则：订阅一键取消、取消后额度用到付费期结束、预售期订阅可退、深度包附一次重交付，以及怎么把申请发过来。",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "退款与取消",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b5db48b36145d50deb9f782ed3239dd26de82a00cff15b9bb19f79a1a5177a5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f497d2e61a9b23b6b1fbbe5f6bbf3517889cf09854fb018afab7949775d36e3e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系需求雷达：提交方向、报错与核验纠错",
+      "description": "写信给需求雷达：提交你的方向和类目、报告页面报错、指出卡片原帖或字段错处，或者问账单与数据删除。写清这几项，回复就能直接动手。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ffbe0c0663c65d00f63a4cadc6d7bd69a6a26a8dc5df02b3144886cb2b44001a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:77c18e384b59aed47c77dc5abf1849a0f31838bc7be80d7ab89d8ff5f758730c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "需求雷达隐私说明：只做聚合统计，不存你的输入",
+      "description": "需求雷达在你的浏览器里完成匹配，不存你输入的方向短语，不把内容发给外部服务；站点只统计被搜方向的大致次数，收藏只留在本机。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "53420abdae1f618cafa6cd43aca81fca10b98ae4526ca78527c5a5f0377abcc4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:95d075a24877cf739b540e1e644cff126143a6ef027628fede21847938a801d6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "需求雷达使用条款：卡片、清单与预售期的规则",
+      "description": "需求雷达的使用条款：一张需求卡片要填哪几项才算能用，卡片与原帖怎么引用，预售期的付费与取消，以及本站与各社区平台无隶属关系。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1d748034f4b6e04871c37385eb38ba5560af160cd0cb5c1d74b8645f6b339645",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:83d5f7697c5cedc9f0d284ab082d70508e141569b35d9c3609d28188577989ee",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "需求雷达 Cookie 与本地存储：只存你收藏的卡片",
+      "description": "需求雷达只在你的浏览器里存你收藏的卡片，方向短语与生成的清单不写 Cookie、不上传；广告 Cookie、跨站追踪与第三方分析脚本一律不用。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f2a2851f0d1aa02caf24ab8143c61e3e807132b3ec742df9027f9231743cf5a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4897899be71ecddbe42fe4568d01682efd87774f35aebbd9b10e5cc09e5d2b17",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/guides/demand-card/",
+      "contentKey": "guides-demand-card",
+      "title": "需求卡片模板：可复制格式、字段清单与填写检查",
+      "description": "照着填就能用的需求卡片模板：先看一张卡片必须有的字段，再复制空白格式，用一张真实卡片逐字段对照。原帖链接、发帖日期、观察日期怎么记，填完自己先问哪三个问题，什么时候该复核或丢掉这张卡，最后把它放回检索里比对同类。",
+      "index": true,
+      "canonical": "/guides/demand-card/",
+      "navLabel": "需求卡片模板",
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  },
-  {
-    "label": "需求卡片模板",
-    "href": "/guides/demand-card/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "需求卡片模板",
+      "href": "/guides/demand-card/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0d302a",
-  "surface": "#14453b",
-  "text": "#f2eee3",
-  "accent": "#f1b233",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "单栏通高工具面板：标题一行压在上面，面板里输入行在上、结果索引在下、可带走的纸片清单贴右栏；首屏以下按疑问顺序分节，正文",
-  "navigationModel": "页眉只有三个入口（首页 / 价格 / 联系），其余在页脚分三列；工具本身是首页，不讲流，随时可回 #tool",
-  "heroComposition": "整屏深瓶绿 + 一行宋体标题 + 一整块工具面板；面板是页面上唯一的浅一档区块，四周留白宽，无描边、无阴影、无图片压在工",
-  "radiusFamily": "面板 18px、卡片 12px、字段与按钮 10px、小标签 6px；内层圆角一律小于外层，同一元素不同状态不改圆角",
-  "buttonGeometry": "左右内边距 22px、圆角 10px、字重 600、正文 17px；全页只有一颗实心琥珀主按钮（工具的主按钮），次级动作",
-  "surfaceTreatment": "面板比底亮一档，卡片再亮一档，靠色阶分面；全站不用描边盒子、静止元素不用阴影；唯一反相的是那张奶白纸片清单",
-  "backgroundTexture": "无纹理：纯色深瓶绿，不铺网格、纸纹、噪点或扫描环",
-  "dataDisplay": "先一行读数（命中 N 张卡，其中 M 张证据 8/8），再是索引行：左八格打孔条、中间宋体需求一句话、右侧次级色的一行「",
-  "iconLanguage": "不用图标库、不用 emoji：唯一的图形语言是方格与方格组成的打孔条，方格出现在 logo、卡片完整度与栏目索引三处，形",
-  "sectionSequence": [],
-  "density": "compact",
-  "motion": "subtle",
-  "motionMotifs": [
-    "命中卡片自上而下依次落定：位移 8px + 透明度，单张 0.34s，后一张多 0.05s",
-    "打孔条里的格子按匹配到的栏目数从第 1 格依次亮起",
-    "复制清单后纸片描一层极浅的高亮，按钮文字变「已复制」两秒"
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#0d302a",
     "surface": "#14453b",
     "text": "#f2eee3",
     "accent": "#f1b233",
-    "secondary": "#9cc3b4",
-    "gradient": {
-      "angle": 180,
-      "from": "#28402b",
-      "to": "#51572d"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "单栏通高工具面板：标题一行压在上面，面板里输入行在上、结果索引在下、可带走的纸片清单贴右栏；首屏以下按疑问顺序分节，正文",
+    "navigationModel": "页眉只有三个入口（首页 / 价格 / 联系），其余在页脚分三列；工具本身是首页，不讲流，随时可回 #tool",
+    "heroComposition": "整屏深瓶绿 + 一行宋体标题 + 一整块工具面板；面板是页面上唯一的浅一档区块，四周留白宽，无描边、无阴影、无图片压在工",
+    "radiusFamily": "面板 18px、卡片 12px、字段与按钮 10px、小标签 6px；内层圆角一律小于外层，同一元素不同状态不改圆角",
+    "buttonGeometry": "左右内边距 22px、圆角 10px、字重 600、正文 17px；全页只有一颗实心琥珀主按钮（工具的主按钮），次级动作",
+    "surfaceTreatment": "面板比底亮一档，卡片再亮一档，靠色阶分面；全站不用描边盒子、静止元素不用阴影；唯一反相的是那张奶白纸片清单",
+    "backgroundTexture": "无纹理：纯色深瓶绿，不铺网格、纸纹、噪点或扫描环",
+    "dataDisplay": "先一行读数（命中 N 张卡，其中 M 张证据 8/8），再是索引行：左八格打孔条、中间宋体需求一句话、右侧次级色的一行「",
+    "iconLanguage": "不用图标库、不用 emoji：唯一的图形语言是方格与方格组成的打孔条，方格出现在 logo、卡片完整度与栏目索引三处，形",
+    "sectionSequence": [],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "命中卡片自上而下依次落定：位移 8px + 透明度，单张 0.34s，后一张多 0.05s",
+      "打孔条里的格子按匹配到的栏目数从第 1 格依次亮起",
+      "复制清单后纸片描一层极浅的高亮，按钮文字变「已复制」两秒"
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0d302a",
+      "surface": "#14453b",
+      "text": "#f2eee3",
+      "accent": "#f1b233",
+      "secondary": "#9cc3b4",
+      "gradient": {
+        "angle": 180,
+        "from": "#28402b",
+        "to": "#51572d"
+      },
+      "font": "'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif",
+      "headingFont": "'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif"
     },
-    "font": "'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif",
-    "headingFont": "'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif"
-  },
-  "variantDefaults": {
-    "hero": "标题一行、工具一整块、输入行在上而整宽主按钮紧贴其下、结果紧贴按钮下方；输入之前结果区不渲染任何东西",
-    "cards": "行式索引卡，用填充色阶分面，不用 1px 描边、不用图标贴纸；左侧固定八格打孔条",
-    "tool": "一整块面板：输入行在上、整宽主按钮、示例文字链与一行说明，读数与索引在下、可带走的纸片清单贴右栏；面板内只有一个实心强调",
-    "result": "读数一行加左右两栏（索引 / 纸片清单），卡片 8px 位移淡入，复制后按钮字变「已复制」两秒"
-  },
-  "aestheticDirection": "深夜档案页：深瓶绿铺满、温白宋体、一颗琥珀实心按钮、一张奶白纸片清单",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "标题一行、工具一整块、输入行在上而整宽主按钮紧贴其下、结果紧贴按钮下方；输入之前结果区不渲染任何东西",
+      "cards": "行式索引卡，用填充色阶分面，不用 1px 描边、不用图标贴纸；左侧固定八格打孔条",
+      "tool": "一整块面板：输入行在上、整宽主按钮、示例文字链与一行说明，读数与索引在下、可带走的纸片清单贴右栏；面板内只有一个实心强调",
+      "result": "读数一行加左右两栏（索引 / 纸片清单），卡片 8px 位移淡入，复制后按钮字变「已复制」两秒"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "一张卡值不值得做，看原帖。",
-    "lede": "写下一个方向，浏览器里立刻把带原帖出处的需求卡片摊开，再给你一份今天就能开工的清单。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "深夜档案页：深瓶绿铺满、温白宋体、一颗琥珀实心按钮、一张奶白纸片清单",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "demand-radar-match"
-      },
-      {
-        "type": "hero",
-        "variant": "一行宋体标题压在整屏深瓶绿上，标题下立即是整宽工具面板（输入行 + 结果索引 + 纸片清单），面板内不留任何导语",
-        "source": "tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "三步，序号用正文字号排，不做 01/02/03 装饰",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "media",
-                "variant": "旁栏一张竖幅 4:5 图，压成深绿单色调，图注用次级色小字",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "table",
-        "variant": "五张真实卡片的对照表，列：社区 / 发帖日期 / 卡片主题 / 原帖互动量 / 证据完整度；手机上每行拆成带字段名的行卡",
-        "source": "what-you-get",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "cards",
-        "variant": "五个栏目排成一条索引带，每项左侧一枚填满的打孔格，无图标、无描边盒子",
-        "source": "what-you-get"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "边界写成短列表，一项一行，句号收尾",
-            "source": "limits"
-          },
-          {
-            "type": "actions",
-            "variant": "一颗次级实心按钮指向 #tool，全页唯一一次回工具的动作",
-            "source": "limits",
-            "label": "再筛一个方向（回本页工具）"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "默认全部收起的七问，问题用正文色、答案用次级色",
-        "source": "faq"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行标题 + 月付/年付切换（默认停在月付，因为定价方案没有指定默认计费周期）+ 四栏方案在 1440 一屏并排",
-          "source": "plans"
-        },
-        {
-          "type": "cards",
-          "variant": "四栏：免费 / 开工档（标「推荐」，唯一实心按钮）/ 工作室档 / 单类目深度包；每栏大字是今天实付价（开工档月付大字",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "按组小标题分行的对照表，推荐列整列一档浅底",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "五问，默认全部收起",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "variant": "页脚上方一行信任说明 + 退款页链接，不写第二遍价格",
-          "source": "trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "一张卡值不值得做，看原帖。",
+      "lede": "写下一个方向，浏览器里立刻把带原帖出处的需求卡片摊开，再给你一份今天就能开工的清单。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "法务页的标题层：一行标题 + 一句结论，正文立即开始",
-          "source": "cancel"
-        },
-        {
-          "type": "prose",
-          "variant": "与正文同栏的短节，节标题二级、正文 36 字以内一行",
-          "source": "after-cancel"
-        },
-        {
-          "type": "prose",
-          "variant": "条件写成短列表",
-          "source": "refund"
-        },
-        {
-          "type": "prose",
-          "variant": "深度包条款单独一节",
-          "source": "pack"
-        },
-        {
-          "type": "prose",
-          "variant": "申请方式一节，含可点开的邮箱与表单入口",
-          "source": "how"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行标题 + 首屏右侧就是能用的留言表单",
-          "source": "what-to-write"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "真表单：称呼、回信邮箱、要说的事，一颗实心提交按钮，下面是状态行（已发送 / 发送失败请重试），接站内 data-shi",
-                  "source": "how-to-send"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "侧栏：我们不处理的事，短列表",
-                  "source": "cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "回信时间说明压在表单同一列下方，不重复上面写过的话",
-          "source": "response"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "法务页标题层",
-          "source": "on-device"
-        },
-        {
-          "type": "prose",
-          "variant": "短节",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "variant": "短节",
-          "source": "storage"
-        },
-        {
-          "type": "prose",
-          "variant": "短列表",
-          "source": "your-choices"
-        },
-        {
-          "type": "prose",
-          "variant": "短节",
-          "source": "third-parties"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "法务页标题层",
-          "source": "what-it-does"
-        },
-        {
-          "type": "prose",
-          "variant": "九栏与三线写成编号短列表",
-          "source": "what-counts-as-a-card"
-        },
-        {
-          "type": "prose",
-          "variant": "引用规则一节",
-          "source": "source-posts"
-        },
-        {
-          "type": "prose",
-          "variant": "账号与预售一节",
-          "source": "accounts-and-preorder"
-        },
-        {
-          "type": "prose",
-          "variant": "内容权属一节",
-          "source": "content-rights"
-        },
-        {
-          "type": "prose",
-          "variant": "独立性与免责一节",
-          "source": "what-we-dont-do"
-        },
-        {
-          "type": "prose",
-          "variant": "变更一节",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "法务页标题层",
-          "source": "we-do-not-store-input"
-        },
-        {
-          "type": "prose",
-          "variant": "本地存储一节",
-          "source": "saved-cards"
-        },
-        {
-          "type": "prose",
-          "variant": "不用的东西写成一节",
-          "source": "what-we-do-not-use"
-        },
-        {
-          "type": "prose",
-          "variant": "登录后的一节",
-          "source": "account-cookies"
-        },
-        {
-          "type": "prose",
-          "variant": "更新与收藏一节",
-          "source": "daily-update-and-saved"
-        },
-        {
-          "type": "prose",
-          "variant": "清理方式一节",
-          "source": "how-to-clear"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -736,401 +396,765 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行标题 + 月付/年付切换（默认停在月付，因为定价方案没有指定默认计费周期）+ 四栏方案在 1440 一屏并排",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "四栏：免费 / 开工档（标「推荐」，唯一实心按钮）/ 工作室档 / 单类目深度包；每栏大字是今天实付价（开工档月付大字",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "按组小标题分行的对照表，推荐列整列一档浅底",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "五问，默认全部收起",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "variant": "页脚上方一行信任说明 + 退款页链接，不写第二遍价格",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "法务页的标题层：一行标题 + 一句结论，正文立即开始",
+            "source": "cancel"
+          },
+          {
+            "type": "prose",
+            "variant": "与正文同栏的短节，节标题二级、正文 36 字以内一行",
+            "source": "after-cancel"
+          },
+          {
+            "type": "prose",
+            "variant": "条件写成短列表",
+            "source": "refund"
+          },
+          {
+            "type": "prose",
+            "variant": "深度包条款单独一节",
+            "source": "pack"
+          },
+          {
+            "type": "prose",
+            "variant": "申请方式一节，含可点开的邮箱与表单入口",
+            "source": "how"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行标题 + 首屏右侧就是能用的留言表单",
+            "source": "what-to-write"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "真表单：称呼、回信邮箱、要说的事，一颗实心提交按钮，下面是状态行（已发送 / 发送失败请重试），接站内 data-shi",
+                    "source": "how-to-send"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "侧栏：我们不处理的事，短列表",
+                    "source": "cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "回信时间说明压在表单同一列下方，不重复上面写过的话",
+            "source": "response"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "法务页标题层",
+            "source": "on-device"
+          },
+          {
+            "type": "prose",
+            "variant": "短节",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "variant": "短节",
+            "source": "storage"
+          },
+          {
+            "type": "prose",
+            "variant": "短列表",
+            "source": "your-choices"
+          },
+          {
+            "type": "prose",
+            "variant": "短节",
+            "source": "third-parties"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "法务页标题层",
+            "source": "what-it-does"
+          },
+          {
+            "type": "prose",
+            "variant": "九栏与三线写成编号短列表",
+            "source": "what-counts-as-a-card"
+          },
+          {
+            "type": "prose",
+            "variant": "引用规则一节",
+            "source": "source-posts"
+          },
+          {
+            "type": "prose",
+            "variant": "账号与预售一节",
+            "source": "accounts-and-preorder"
+          },
+          {
+            "type": "prose",
+            "variant": "内容权属一节",
+            "source": "content-rights"
+          },
+          {
+            "type": "prose",
+            "variant": "独立性与免责一节",
+            "source": "what-we-dont-do"
+          },
+          {
+            "type": "prose",
+            "variant": "变更一节",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "法务页标题层",
+            "source": "we-do-not-store-input"
+          },
+          {
+            "type": "prose",
+            "variant": "本地存储一节",
+            "source": "saved-cards"
+          },
+          {
+            "type": "prose",
+            "variant": "不用的东西写成一节",
+            "source": "what-we-do-not-use"
+          },
+          {
+            "type": "prose",
+            "variant": "登录后的一节",
+            "source": "account-cookies"
+          },
+          {
+            "type": "prose",
+            "variant": "更新与收藏一节",
+            "source": "daily-update-and-saved"
+          },
+          {
+            "type": "prose",
+            "variant": "清理方式一节",
+            "source": "how-to-clear"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "demand-radar-match"
+          },
+          {
+            "type": "hero",
+            "variant": "一行宋体标题压在整屏深瓶绿上，标题下立即是整宽工具面板（输入行 + 结果索引 + 纸片清单），面板内不留任何导语",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三步，序号用正文字号排，不做 01/02/03 装饰",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "旁栏一张竖幅 4:5 图，压成深绿单色调，图注用次级色小字",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "五张真实卡片的对照表，列：社区 / 发帖日期 / 卡片主题 / 原帖互动量 / 证据完整度；手机上每行拆成带字段名的行卡",
+            "source": "what-you-get",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "variant": "五个栏目排成一条索引带，每项左侧一枚填满的打孔格，无图标、无描边盒子",
+            "source": "what-you-get"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "边界写成短列表，一项一行，句号收尾",
+                "source": "limits"
+              },
+              {
+                "type": "actions",
+                "variant": "一颗次级实心按钮指向 #tool，全页唯一一次回工具的动作",
+                "source": "limits",
+                "label": "再筛一个方向（回本页工具）"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "默认全部收起的七问，问题用正文色、答案用次级色",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "demand-radar-match",
-    "title": "方向匹配与开工清单",
-    "jtbd": "输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。",
-    "inputs": [
-      {
-        "id": "direction",
-        "kind": "text",
-        "label": "方向短语",
-        "placeholder": "例如：修车店的车辆状态"
+    {
+      "id": "demand-radar-match",
+      "title": "方向匹配与开工清单",
+      "jtbd": "输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。",
+      "inputs": [
+        {
+          "id": "direction",
+          "kind": "text",
+          "label": "方向短语",
+          "placeholder": "例如：修车店的车辆状态"
+        },
+        {
+          "id": "category",
+          "kind": "select",
+          "label": "或者选一个类目",
+          "options": [
+            {
+              "value": "不限类目",
+              "label": "不限类目"
+            },
+            {
+              "value": "本地服务",
+              "label": "本地服务"
+            },
+            {
+              "value": "电商运营",
+              "label": "电商运营"
+            },
+            {
+              "value": "内容与社区",
+              "label": "内容与社区"
+            },
+            {
+              "value": "开发者工具",
+              "label": "开发者工具"
+            },
+            {
+              "value": "教育与培训",
+              "label": "教育与培训"
+            },
+            {
+              "value": "财务与记账",
+              "label": "财务与记账"
+            },
+            {
+              "value": "招聘与外包",
+              "label": "招聘与外包"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "命中的需求卡片索引与开工清单",
+        "description": "先一行读数「命中 N 张卡片 · 证据 8/8 的 M 张」；每张卡一行：左侧八格证据打孔条（该栏目有值即填满）、需求一句话、社区名与发帖日期、原帖链接；展开后依次是「谁在痛 / 现在怎么凑合 / 现有工具缺哪一步 / 最小可做形态 / 第一批用户在哪 / 证据等级与缺项」。索引右侧是一张「开工清单」纸片，含每张卡的最小可做形态、第一批用户与原帖链接，底部一颗「复制开工清单」按钮，复制后按钮文字变"
       },
-      {
-        "id": "category",
-        "kind": "select",
-        "label": "或者选一个类目",
-        "options": [
-          {
-            "value": "不限类目",
-            "label": "不限类目"
+      "acceptance": [
+        {
+          "id": "direction-match",
+          "given": {
+            "direction": "修车店的车辆状态",
+            "category": "不限类目"
           },
-          {
-            "value": "本地服务",
-            "label": "本地服务"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "最小可做形态"
+            },
+            {
+              "kind": "contains",
+              "value": "第一批用户"
+            },
+            {
+              "kind": "contains",
+              "value": "开工清单"
+            },
+            {
+              "kind": "contains",
+              "value": "原帖"
+            }
+          ]
+        },
+        {
+          "id": "category-only",
+          "given": {
+            "category": "开发者工具"
           },
-          {
-            "value": "电商运营",
-            "label": "电商运营"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "谁在痛"
+            },
+            {
+              "kind": "contains",
+              "value": "原帖"
+            }
+          ]
+        },
+        {
+          "id": "no-match",
+          "given": {
+            "direction": "沙漠里的滑雪场",
+            "category": "不限类目"
           },
-          {
-            "value": "内容与社区",
-            "label": "内容与社区"
-          },
-          {
-            "value": "开发者工具",
-            "label": "开发者工具"
-          },
-          {
-            "value": "教育与培训",
-            "label": "教育与培训"
-          },
-          {
-            "value": "财务与记账",
-            "label": "财务与记账"
-          },
-          {
-            "value": "招聘与外包",
-            "label": "招聘与外包"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "还没有这类卡片"
+            },
+            {
+              "kind": "contains",
+              "value": "原帖"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "匹配在访客自己的浏览器里完成，方向短语不上传、不写 Cookie、不调用任何外部接口；卡片数据随页面静态加载。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。"
     ],
-    "output": {
-      "label": "命中的需求卡片索引与开工清单",
-      "description": "先一行读数「命中 N 张卡片 · 证据 8/8 的 M 张」；每张卡一行：左侧八格证据打孔条（该栏目有值即填满）、需求一句话、社区名与发帖日期、原帖链接；展开后依次是「谁在痛 / 现在怎么凑合 / 现有工具缺哪一步 / 最小可做形态 / 第一批用户在哪 / 证据等级与缺项」。索引右侧是一张「开工清单」纸片，含每张卡的最小可做形态、第一批用户与原帖链接，底部一颗「复制开工清单」按钮，复制后按钮文字变"
-    },
-    "acceptance": [
-      {
-        "id": "direction-match",
-        "given": {
-          "direction": "修车店的车辆状态",
-          "category": "不限类目"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "最小可做形态"
-          },
-          {
-            "kind": "contains",
-            "value": "第一批用户"
-          },
-          {
-            "kind": "contains",
-            "value": "开工清单"
-          },
-          {
-            "kind": "contains",
-            "value": "原帖"
-          }
-        ]
-      },
-      {
-        "id": "category-only",
-        "given": {
-          "category": "开发者工具"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "谁在痛"
-          },
-          {
-            "kind": "contains",
-            "value": "原帖"
-          }
-        ]
-      },
-      {
-        "id": "no-match",
-        "given": {
-          "direction": "沙漠里的滑雪场",
-          "category": "不限类目"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "还没有这类卡片"
-          },
-          {
-            "kind": "contains",
-            "value": "原帖"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "匹配在访客自己的浏览器里完成，方向短语不上传、不写 Cookie、不调用任何外部接口；卡片数据随页面静态加载。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["输入一个中文方向短语（如「修车店的车辆状态」）或选择一个类目，页面立即在本地静态卡片数据中匹配并列出命中的需求卡片，每张显示需求一句话、谁在痛、现有工具缺的那一步、最小可做形态与第一批用户在哪，同时生成一份含每张卡原帖链接的可一键复制开工清单，全程在浏览器内完成、不上传任何内容、不调用外部接口、无需注册。"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "109bc18a520969be31657b93ce15650ea648a8ef76f4e522244099a5ea70cfea",
   "assetPlan": [
-  {
-    "path": "/images/first-directions.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/36543210/pexels-photo-36543210.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/evening-study-session-with-calculator-and-books-36543210/",
-    "license": "pexels-license",
-    "attribution": "Jahra Tasfia Reza via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "放在「它怎么把一句话变成一张卡」的 4:5 竖幅旁栏里，压一层深绿单色叠底让它落进页面底色，图注用次级色小字贴在框下沿，整幅不描边、不加圆角贴纸感",
-    "shape": "竖幅 4:5，右侧裁到桌面边缘"
-  },
-  {
-    "path": "/images/entities/issue-daily-2026-10-21-coding-agent-context.svg",
-    "subject": "Hacker News",
-    "purpose": "",
-    "alt": "Hacker News",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "issue-daily-2026-10-21-coding-agent-context",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/issue-daily-2026-10-13-postman-regression.svg",
-    "subject": "Stack Exchange",
-    "purpose": "",
-    "alt": "Stack Exchange",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "issue-daily-2026-10-13-postman-regression",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/issue-daily-2026-08-20-ai-ui.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "issue-daily-2026-08-20-ai-ui",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/issue-daily-2026-10-13-agent-corrections.svg",
-    "subject": "Hacker News",
-    "purpose": "",
-    "alt": "Hacker News",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "issue-daily-2026-10-13-agent-corrections",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/issue-daily-2026-10-10-webpush.svg",
-    "subject": "Stack Exchange",
-    "purpose": "",
-    "alt": "Stack Exchange",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "issue-daily-2026-10-10-webpush",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-field-need.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "card-field-need",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-field-who.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "card-field-who",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-field-gap.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "card-field-gap",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-field-mvp.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "card-field-mvp",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-field-audience.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "card-field-audience",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/first-directions.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/36543210/pexels-photo-36543210.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/evening-study-session-with-calculator-and-books-36543210/",
+      "license": "pexels-license",
+      "attribution": "Jahra Tasfia Reza via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "放在「它怎么把一句话变成一张卡」的 4:5 竖幅旁栏里，压一层深绿单色叠底让它落进页面底色，图注用次级色小字贴在框下沿，整幅不描边、不加圆角贴纸感",
+      "shape": "竖幅 4:5，右侧裁到桌面边缘"
+    },
+    {
+      "path": "/images/entities/issue-daily-2026-10-21-coding-agent-context.svg",
+      "subject": "Hacker News",
+      "purpose": "",
+      "alt": "Hacker News",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "issue-daily-2026-10-21-coding-agent-context",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/issue-daily-2026-10-13-postman-regression.svg",
+      "subject": "Stack Exchange",
+      "purpose": "",
+      "alt": "Stack Exchange",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "issue-daily-2026-10-13-postman-regression",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/issue-daily-2026-08-20-ai-ui.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "issue-daily-2026-08-20-ai-ui",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/issue-daily-2026-10-13-agent-corrections.svg",
+      "subject": "Hacker News",
+      "purpose": "",
+      "alt": "Hacker News",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "issue-daily-2026-10-13-agent-corrections",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/issue-daily-2026-10-10-webpush.svg",
+      "subject": "Stack Exchange",
+      "purpose": "",
+      "alt": "Stack Exchange",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "issue-daily-2026-10-10-webpush",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-field-need.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "card-field-need",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-field-who.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "card-field-who",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-field-gap.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "card-field-gap",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-field-mvp.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "card-field-mvp",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-field-audience.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "card-field-audience",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0D302A;--surface:#14453B;--surface-alt:#1B5147;--text:#F2EEE3;--muted:#9CC3B4;--accent:#F1B233;--on-accent:#10231D;--paper:#F3EDDC;--ink:#16241F;--line:#3C6B5C;--focus:#F7D07A;--radius:18px;--radius-sm:10px;--font-display:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;--font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif}\nhtml{background:var(--background);color-scheme:dark}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.32;text-wrap:balance}\np{text-wrap:pretty}\na{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:4px;transition:color .18s ease}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}\n::selection{background:var(--accent);color:var(--on-accent)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);font-family:var(--font-body);font-weight:600;font-size:17px;padding:14px 22px;cursor:pointer;transition:background .18s ease,color .18s ease}\n.ss-primary:hover{background:#F7C355}\n.ss-primary:active{background:#D89A18}\n.ss-primary[aria-disabled=\"true\"]{background:#7E6A32;color:#E7E2D2;cursor:not-allowed}\n.ss-secondary{background:var(--surface-alt);color:var(--text);border:0;border-radius:var(--radius-sm);font-weight:600;padding:12px 20px;cursor:pointer;transition:background .18s ease}\n.ss-secondary:hover{background:#245F53}\n.ss-secondary:active{background:#2E715F}\n.ss-field input,.ss-field select,.ss-field textarea{background:#0B2620;color:var(--text);border:2px solid #2B5C4E;border-radius:var(--radius-sm);font:inherit;font-size:17px;padding:13px 16px;width:100%;transition:border-color .18s ease,background .18s ease}\n.ss-field input::placeholder,.ss-field textarea::placeholder{color:#7FA491}\n.ss-field input:hover,.ss-field select:hover,.ss-field textarea:hover{border-color:var(--accent)}\n.ss-field input:focus,.ss-field select:focus,.ss-field textarea:focus{border-color:var(--focus);outline:3px solid var(--focus);outline-offset:1px}\n.ss-field select{appearance:none;background-image:none}\n.rd-punch{display:inline-flex;gap:4px;align-items:center}\n.rd-punch i{display:block;width:9px;height:16px;border-radius:3px;background:var(--line)}\n.rd-punch i.on{background:var(--accent)}\n.rd-slip{background:var(--paper);color:var(--ink);border-radius:14px}\n.rd-slip .rd-slip-note{color:#4A5B52}\n.rd-card{background:var(--surface-alt);border-radius:12px}\n.rd-readout{color:var(--muted);font-variant-numeric:tabular-nums}\n@keyframes rd-settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.rd-card{animation:rd-settle .34s cubic-bezier(0.2,0,0,1) both}\n.rd-card:nth-child(2){animation-delay:.05s}\n.rd-card:nth-child(3){animation-delay:.1s}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "demand-radar-match"
+    "executableCapabilityIds": [
+      "demand-radar-match"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
   "ogImage": "/images/first-directions.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "产品",
-    "links": [
-      {
-        "label": "首页",
-        "href": "/"
-      },
-      {
-        "label": "价格",
-        "href": "/pricing/"
-      },
-      {"label": "需求卡片模板", "href": "/guides/demand-card/"}
-    ]
-  },
-  {
-    "title": "信任与规则",
-    "links": [
-      {
-        "label": "退款与取消",
-        "href": "/refund/"
-      },
-      {
-        "label": "联系",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "法务",
-    "links": [
-      {
-        "label": "隐私",
-        "href": "/privacy/"
-      },
-      {
-        "label": "条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie",
-        "href": "/cookies/"
-      }
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        },
+        {
+          "label": "需求卡片模板",
+          "href": "/guides/demand-card/"
+        }
+      ]
+    },
+    {
+      "title": "信任与规则",
+      "links": [
+        {
+          "label": "退款与取消",
+          "href": "/refund/"
+        },
+        {
+          "label": "联系",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "法务",
+      "links": [
+        {
+          "label": "隐私",
+          "href": "/privacy/"
+        },
+        {
+          "label": "条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "需求雷达由一位独立开发者运营，与卡片里引用的社区、被提到的公司与工具都没有隶属关系；卡片里的原帖链接指向公开社区页面，需求有多真请看原帖。站上不写没有可靠来源的搜索量、增长曲线或用户规模。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "需求雷达由一位独立开发者运营，与卡片里引用的社区、被提到的公司与工具都没有隶属关系；卡片里的原帖链接指向公开社区页面，需求有多真请看原帖。站上不写没有可靠来源的搜索量、增长曲线或用户规模。"
 }
