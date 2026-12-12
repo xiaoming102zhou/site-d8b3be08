@@ -593,6 +593,24 @@ a:hover { color: #f7c355; }
 }
 .points-list p { margin: 0; color: var(--text-muted); font-size: 0.975rem; max-width: 62ch; }
 
+/* 首页「结果长这样」：卡片库里的真实卡片，用结果栏同一套纸卡摊开五件事和出处。 */
+[data-section="real-card"] .points-list {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.15rem 1.6rem;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+}
+[data-section="real-card"] .points-list h3 { color: var(--ink); }
+[data-section="real-card"] .points-list p { color: var(--ink-muted); max-width: 60ch; }
+[data-section="real-card"] .points-list a { color: #2c5748; }
+[data-section="real-card"] .points-list a:hover { color: var(--ink); }
+[data-section="real-card"] .points-list > li:last-child {
+  grid-column: 1 / -1;
+  padding-top: 0.9rem;
+}
+
 .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; counter-reset: step; }
 .step-list > li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.75rem; }
 .step-list > li::before {
