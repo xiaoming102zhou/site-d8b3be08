@@ -1156,5 +1156,7 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "attribution": false,
+  "googleSiteVerification": "1eQmTzhEot08WANRAe6hVw5V476nR5VprbAfZL2qsYw"
 }
