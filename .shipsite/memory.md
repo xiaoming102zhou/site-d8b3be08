@@ -25,5 +25,6 @@ _(none yet)_
 - 2026-12-11 · 本轮 render_draft 因站长 Cloudflare 浏览器当日额度用尽而无法出图（owner_browser_unavailable），首页首屏没有渲染稿；工程师须按 design_system.first_screen_brief 与 Components 章节搭首屏，不要等一张不存在的画。 — why: render_draft 返回 owner_browser_unavailable:daily_allowance_spent，重试同一代码也会被同一额度挡住；设计文档本身已通过 check_design。 (from run_e420dc9a-be6)
 
 ## Lessons
+- 2026-12-12 · 文档页的两处坑：`.page-end` 必须与 `.doc-body` 平级挂在 `main.page-main` 下（嵌进 `.doc-body` 会再吃一层内边距，比别的区块多缩进 24px）；手机端堆叠表格规则只能作用于 `.doc-table tbody th`，把 thead 的 th 也设成 display:block/width:100% 会把它压成 24px 宽 273px 高的竖条。 — why: 2026-12-12 修复 post-launch 的两条对齐/表头 finding：/contact/ 的 page-end 缩进和全站 th 24×273 都由这两条 CSS/结构引起，改结构而不是加页面级 override。 (from run_67b1f2cf-160)
 - 2026-12-11 · check_design 的 components 检查要求文档正文里出现英文小标题「primary button / secondary button / not-ready button / upload area / text input / select / slider」，每项写清外观与 hover/focus/active/未就绪状态；只写中文「主按钮、次级按钮、下拉、滑轨」会被判未指定，整份文档不通过。 — why: 本轮 check_design 连续四次以同一条 components 失败返回，直到正文改用英文小标题才通过；期间中文描述已很完整，说明检查器按英文关键词匹配。 (from run_e420dc9a-be6)
 - 2026-12-11 · render_draft 的草稿里不能出现任何站外 URL（连截图用的 news.ycombinator.com 原帖链接都不行），否则整份草稿被 design_comp_external_url 拒回；示例原帖一律写成 href="#tool" 之类的页内锚点。 — why: 上一轮首页草稿两次被拒/一次无效渲染，其中一次就因草稿里放了 HN 原帖外链；草稿里的外链不是页面内容，会被当作外部资源校验。 (from run_8033c7a0-5f4-design)

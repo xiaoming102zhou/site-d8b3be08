@@ -1149,6 +1149,7 @@
     }
   ],
   "footerNote": "需求雷达由一位独立开发者运营，与卡片里引用的社区、被提到的公司与工具都没有隶属关系；卡片里的原帖链接指向公开社区页面，需求有多真请看原帖。站上不写没有可靠来源的搜索量、增长曲线或用户规模。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1157,6 +1158,5 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "1eQmTzhEot08WANRAe6hVw5V476nR5VprbAfZL2qsYw"
 }
