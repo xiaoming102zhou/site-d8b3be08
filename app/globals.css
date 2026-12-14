@@ -1679,3 +1679,10 @@ a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px
   overflow-wrap: anywhere;
   max-width: 44rem;
 }
+
+/* 桌面宽屏：可扫描的清单与问答排成多列，首页不再被一列字拉长；窄屏仍是单列。 */
+@media (min-width: 900px) {
+  .step-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; align-items: start; }
+  .points-list { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem 2rem; align-items: start; }
+  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: 1.5rem 2.5rem; align-items: start; }
+}
