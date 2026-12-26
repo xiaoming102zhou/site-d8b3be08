@@ -2,9 +2,8 @@
 
 // 需求雷达 · 工具（在访客的浏览器里跑）
 //
-// 左边：方向短语 + 类目 + 一枚主动作；结果落在右边，读数是档案柜的第一行：
-// 「命中 N 张卡片，其中证据 8/8 的有 M 张」，下面每条索引行带八格打孔条，
-// 展开是五件事和原帖链接；右侧一张纸色的开工清单，一键复制带走。
+// 输入、开始与结果按同一条阅读路径排列：先检索，再在下方核对卡片和开工清单。
+// 每条索引行带八格打孔条，展开是五件事和可回到原帖的出处；开工清单可复制或下载。
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ALL_CATEGORIES, CATEGORIES, DEMAND_CARDS, EXAMPLE_DIRECTIONS } from "../../lib/features";
@@ -346,9 +345,19 @@ function PunchStrip({ filled, label }: { filled: number; label: string }) {
   );
 }
 
+function isVerifiablePostUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && Boolean(url.hostname) && !/^www?\.demandhunt\.site$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function IndexRow({ hit, t, defaultOpen }: { hit: Hit; t: UiStrings; defaultOpen: boolean }) {
   const { card } = hit;
   const evidence = evidenceOf(card);
+  const sourceUrl = isVerifiablePostUrl(card.sourceUrl) ? card.sourceUrl : null;
   return (
     <li className="radar-index-item">
       <details className="radar-index-card" open={defaultOpen}>
@@ -387,9 +396,13 @@ function IndexRow({ hit, t, defaultOpen }: { hit: Hit; t: UiStrings; defaultOpen
             </div>
           </dl>
           <div className="radar-index-foot">
-            <a className="radar-post-link" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {t.toolPostLink}：{card.community}
-            </a>
+            {sourceUrl ? (
+              <a className="radar-post-link" href={sourceUrl} target="_blank" rel="noopener noreferrer nofollow">
+                {t.toolPostLink}：{card.community}
+              </a>
+            ) : (
+              <span className="radar-post-link radar-post-unlisted">{t.toolPostLink}：未收录</span>
+            )}
             <span className="radar-grade">{formatMessage(t.toolEvidenceStamp, { filled: evidence.filled })}</span>
             <span className="radar-observed">{formatMessage(t.toolObserved, { date: card.observedAt })}</span>
           </div>

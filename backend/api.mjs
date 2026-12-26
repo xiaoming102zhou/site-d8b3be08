@@ -270,7 +270,24 @@ function handleGoogleStart(request, env) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   const state = crypto.randomUUID();
+  // Keep a short queue so two tabs can finish in either callback order. Each
+  // state is still bound to the stable browser proof and consumed atomically.
+  const priorStates = cookieValue(request, "shipsite_oauth_state")
+    .split(",")
+    .filter((value) => /^[0-9a-f-]{36}$/i.test(value));
+  const stateCookie = [...priorStates, state].slice(-8).join(",");
+  const browserProof = cookieValue(request, "shipsite_oauth_proof") || crypto.randomUUID();
   const redirectUri = `${url.origin}/api/auth/google/callback`;
+  if (!env.DB) return seeOther("/?sign_in=failed");
+  try {
+    await env.DB.prepare(
+      "INSERT INTO oauth_states (state, browser_proof, expires_at) VALUES (?, ?, ?)",
+    )
+      .bind(state, browserProof, new Date(Date.now() + 10 * 60 * 1000).toISOString())
+      .run();
+  } catch {
+    return seeOther("/?sign_in=failed");
+  }
   const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   target.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   target.searchParams.set("redirect_uri", redirectUri);
@@ -282,7 +299,10 @@ function handleGoogleStart(request, env) {
     status: 302,
     headers: {
       location: target.toString(),
-      "set-cookie": `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      "set-cookie": [
+        `shipsite_oauth_state=${stateCookie}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+        `shipsite_oauth_proof=${browserProof}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      ],
       "cache-control": "no-store",
     },
   });
@@ -292,10 +312,23 @@ async function handleGoogleCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expected = cookieValue(request, "shipsite_oauth_state");
-  if (!signInConfigured(env) || !code || !state || state !== expected) {
+  const expectedStates = cookieValue(request, "shipsite_oauth_state")
+    .split(",")
+    .filter((value) => /^[0-9a-f-]{36}$/i.test(value));
+  const browserProof = cookieValue(request, "shipsite_oauth_proof");
+  if (!signInConfigured(env) || !code || !state || !expectedStates.includes(state) || !browserProof || !env.DB) {
     return seeOther("/?sign_in=failed");
   }
+
+  // Consume exactly this browser's short-lived attempt before exchanging the
+  // code. A second callback, or a callback from another browser, cannot reuse it.
+  const consumed = await env.DB.prepare(
+    "UPDATE oauth_states SET consumed_at = ? WHERE state = ? AND browser_proof = ? AND consumed_at IS NULL AND expires_at > ?",
+  )
+    .bind(new Date().toISOString(), state, browserProof, new Date().toISOString())
+    .run()
+    .catch(() => null);
+  if (!consumed?.meta?.changes) return seeOther("/?sign_in=failed");
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",

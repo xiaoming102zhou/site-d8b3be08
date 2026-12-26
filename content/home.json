@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "输入一个方向，马上看命中的需求卡片",
-      "body": "工具在上面那一屏：写一个方向短语或选个类目，按「检索」，命中的卡片和开工清单就摊在右边。要照着填一张卡、逐字段对照，见[需求卡片模板](/guides/demand-card/)。"
+      "body": "写一个方向短语或选个类目，按「检索」；答案会紧跟在工具下方。想照着填一张卡、逐字段对照，见[需求卡片模板](/guides/demand-card/)。"
     },
     {
       "id": "read-result",
@@ -57,94 +57,18 @@
     },
     {
       "id": "what-you-get",
-      "title": "每张需求卡片摊开的五件事",
+      "title": "一张填满的需求卡片：五件事与原帖出处",
       "body": "同行大多停在「这里有个需求」，你看完还是不知道从哪下手。每张卡摊开五件事：谁在痛、现在怎么凑合、现有工具缺哪一步、最小可做形态、第一批用户在哪；每个字段怎么填，[需求卡片模板](/guides/demand-card/)里有一份空白格式。下面这块表是卡片里真正被问到的字段，几条已经核对过的原文摆在前头。",
       "items": [],
       "table": {
-        "caption": "已核对的公开抱怨：社区、发帖日期、在抱怨什么。",
+        "caption": "原帖核对记录暂未收录；没有可点回真实原帖的记录，不把占位地址写成证据。",
         "columns": [
           "社区",
           "发帖日期",
           "在抱怨什么",
           "原帖"
         ],
-        "rows": [
-          {
-            "cells": [
-              "Hacker News",
-              "2026-10-21",
-              "在 Claude Code、Codex、Cursor 之间切换编码助手，每次都要从头重新解释项目上下文",
-              "https://demandhunt.site/"
-            ],
-            "status": "working",
-            "recordKey": "issue-daily-2026-10-21-coding-agent-context",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://demandhunt.site/"
-          },
-          {
-            "cells": [
-              "Stack Exchange",
-              "2026-10-13",
-              "手写的 Postman 回归测试集永远追不上接口变化，接口一变就得重写",
-              "https://demandhunt.site/"
-            ],
-            "status": "working",
-            "recordKey": "issue-daily-2026-10-13-postman-regression",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://demandhunt.site/"
-          },
-          {
-            "cells": [
-              "Cursor 论坛",
-              "2026-08-20",
-              "AI 写功能没问题，一做界面就丑，设计说明写多细都没用",
-              "https://demandhunt.site/"
-            ],
-            "status": "working",
-            "recordKey": "issue-daily-2026-08-20-ai-ui",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://demandhunt.site/"
-          },
-          {
-            "cells": [
-              "Hacker News",
-              "2026-10-13",
-              "每次纠正编码助手（命名规范、架构偏好），下次它还会犯同样的错",
-              "https://demandhunt.site/"
-            ],
-            "status": "working",
-            "recordKey": "issue-daily-2026-10-13-agent-corrections",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://demandhunt.site/"
-          },
-          {
-            "cells": [
-              "Stack Exchange",
-              "2026-10-10",
-              "要一套不绑定某个聊天软件的自托管浏览器推送通知服务",
-              "https://demandhunt.site/"
-            ],
-            "status": "working",
-            "recordKey": "issue-daily-2026-10-10-webpush",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://demandhunt.site/"
-          }
-        ],
+        "rows": [],
         "lastCheckedAt": "2026-12-11"
       }
     },
