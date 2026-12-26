@@ -42,6 +42,7 @@ const primary = {
   toolExamplesTitle: "今天可以试的三个方向",
   toolExamplesHint: "点一下就是一次真实检索。",
   toolExamplesAgain: "换个方向再试",
+  toolMoreOptions: "更多选项",
   toolExamplesCredit: "示例方向由本站整理。",
   toolLibrary: "卡片库共 {count} 张，都带原帖链接。",
   toolIdleTitle: "结果会落在这一栏",

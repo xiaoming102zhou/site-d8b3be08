@@ -250,7 +250,7 @@ export default function PricingPage({ route, content, config }: Props) {
             return (
               <section
                 key={section.id}
-                className={band}
+                className={`${band} reading-band`}
                 id="faq"
                 data-section="faq"
                 aria-labelledby="faq-title"
@@ -322,7 +322,7 @@ export default function PricingPage({ route, content, config }: Props) {
         })}
 
         {!faqRendered && faq.length ? (
-          <section className="band wrap" id="faq" data-section="faq" aria-labelledby="faq-title">
+          <section className="band wrap reading-band" id="faq" data-section="faq" aria-labelledby="faq-title">
             <FaqList faq={faq} title={t.faqTitle} />
           </section>
         ) : null}
