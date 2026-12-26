@@ -795,7 +795,7 @@ a:hover { color: #f7c355; }
 .section-lead { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.75; max-width: 68ch; }
 .reading-band > .doc-section { max-width: 80ch; margin-inline: auto; }
 
-.faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+.faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-s); }
 .faq-item dt { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.45; margin: 0 0 0.35rem; }
 .faq-item dd { margin: 0; color: var(--text-muted); max-width: 72ch; }
 
@@ -1240,7 +1240,13 @@ a:hover { color: #f7c355; }
 
 /* ---------- documents: the narrow column variant ---------- */
 
-.doc-layout-narrow { display: grid; gap: 1.5rem; max-width: 100%; }
+.doc-layout-narrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+}
 
 /* ---------- tool states that had no look yet ---------- */
 
@@ -1735,5 +1741,5 @@ a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px
 @media (min-width: 900px) {
   .step-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; align-items: start; }
   .points-list { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem 2rem; align-items: start; }
-  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: 1.5rem 2.5rem; align-items: start; }
+  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); column-gap: 2.5rem; row-gap: var(--space-s); align-items: start; }
 }
