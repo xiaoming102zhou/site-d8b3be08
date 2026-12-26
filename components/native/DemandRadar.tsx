@@ -97,28 +97,31 @@ export function DemandRadar({ t }: { t: UiStrings }) {
   }).length ?? 0;
 
   const examples = (
-    <div className="radar-examples">
-      <h2 className="radar-panel-title">{state === "result" ? t.toolExamplesAgain : t.toolExamplesTitle}</h2>
-      <p className="radar-panel-hint">{t.toolExamplesHint}</p>
-      <ul className="radar-example-list">
-        {EXAMPLE_DIRECTIONS.map((example) => (
-          <li key={example.query}>
-            <button
-              type="button"
-              className="radar-example"
-              data-shipsite-example={example.query}
-              onClick={() => runWith(example.query, example.category)}
-            >
-              <span className="radar-example-label">{example.label}</span>
-              <span className="radar-example-cat">{example.category}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="radar-example-credit" data-shipsite-example-credit>
-        {t.toolExamplesCredit}
-      </p>
-    </div>
+    <details className="radar-examples">
+      <summary>{t.toolMoreOptions}</summary>
+      <div className="radar-examples-body">
+        <h2 className="radar-panel-title">{state === "result" ? t.toolExamplesAgain : t.toolExamplesTitle}</h2>
+        <p className="radar-panel-hint">{t.toolExamplesHint}</p>
+        <ul className="radar-example-list">
+          {EXAMPLE_DIRECTIONS.map((example) => (
+            <li key={example.query}>
+              <button
+                type="button"
+                className="radar-example"
+                data-shipsite-example={example.query}
+                onClick={() => runWith(example.query, example.category)}
+              >
+                <span className="radar-example-label">{example.label}</span>
+                <span className="radar-example-cat">{example.category}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="radar-example-credit" data-shipsite-example-credit>
+          {t.toolExamplesCredit}
+        </p>
+      </div>
+    </details>
   );
 
   return (
