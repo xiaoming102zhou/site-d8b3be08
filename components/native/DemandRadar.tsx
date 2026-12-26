@@ -197,7 +197,6 @@ export function DemandRadar({ t }: { t: UiStrings }) {
             >
               {ready ? t.toolStart : t.toolStartWaiting}
             </button>
-            <p className="radar-hint radar-privacy">{t.toolPrivacy}</p>
           </div>
         </form>
 

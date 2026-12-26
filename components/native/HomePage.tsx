@@ -50,12 +50,13 @@ export default function HomePage({
       <main id="main" className="page-main">
         <section className="hero home-stage" id="tool" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
+          <DemandRadar t={t} />
+          <p className="home-hint radar-privacy">{t.toolPrivacy}</p>
           {content.heroText ? (
             <p className="home-hint">
               <RichText text={content.heroText} />
             </p>
           ) : null}
-          <DemandRadar t={t} />
         </section>
 
         {sections.map((section, index) => (
