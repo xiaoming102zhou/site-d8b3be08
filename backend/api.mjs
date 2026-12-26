@@ -152,6 +152,38 @@ function cookieValue(request, name) {
   return match ? match[1] : "";
 }
 
+const GOOGLE_STATE_TTL_MS = 600_000;
+const GOOGLE_PROOF_COOKIE_PREFIX = "shipsite_oauth_proof_";
+
+function randomHex(bytes = 16) {
+  return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function googleProofCookieName(state) {
+  return `${GOOGLE_PROOF_COOKIE_PREFIX}${state}`;
+}
+
+function googleProofCookie(request, state, proof, maxAge = GOOGLE_STATE_TTL_MS / 1000) {
+  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  return `${googleProofCookieName(state)}=${encodeURIComponent(proof)}; Path=/; HttpOnly; SameSite=Lax${secure}; Max-Age=${maxAge}`;
+}
+
+async function ensureGoogleStateTable(db) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_google_oauth_states (
+    state_hash TEXT PRIMARY KEY,
+    proof_hash TEXT NOT NULL,
+    expires_at_ms INTEGER NOT NULL,
+    used_at_ms INTEGER
+  )`).run();
+}
+
 // ---------------------------------------------------------------------------
 // contact form
 
@@ -262,14 +294,25 @@ function handleAuthConfig(env) {
   return json({ sign_in_ready: signInConfigured(env), provider: "google" });
 }
 
-function handleGoogleStart(request, env) {
+async function handleGoogleStart(request, env) {
   const url = new URL(request.url);
   if (!signInConfigured(env)) {
     const wantsPage = String(request.headers.get("accept") ?? "").includes("text/html");
     if (wantsPage) return seeOther("/?sign_in=google_auth_not_configured");
     return json({ error: "google_auth_not_configured" }, 409);
   }
-  const state = crypto.randomUUID();
+  if (!env.DB) return seeOther("/?sign_in=failed");
+
+  // Keep each attempt independent. A second tab must not overwrite the first
+  // tab's state, and the proof is stored only as a hash in the database.
+  const state = randomHex();
+  const proof = randomHex();
+  const expiresAt = Date.now() + GOOGLE_STATE_TTL_MS;
+  await ensureGoogleStateTable(env.DB);
+  await env.DB.prepare(
+    "INSERT INTO shipsite_google_oauth_states (state_hash, proof_hash, expires_at_ms) VALUES (?, ?, ?)",
+  ).bind(await sha256Hex(state), await sha256Hex(proof), expiresAt).run();
+
   const redirectUri = `${url.origin}/api/auth/google/callback`;
   const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   target.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -282,7 +325,7 @@ function handleGoogleStart(request, env) {
     status: 302,
     headers: {
       location: target.toString(),
-      "set-cookie": `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      "set-cookie": googleProofCookie(request, state, proof),
       "cache-control": "no-store",
     },
   });
@@ -292,10 +335,21 @@ async function handleGoogleCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expected = cookieValue(request, "shipsite_oauth_state");
-  if (!signInConfigured(env) || !code || !state || state !== expected) {
+  if (!signInConfigured(env) || !env.DB || !code || !state || !/^[0-9a-f]{32}$/.test(state)) {
     return seeOther("/?sign_in=failed");
   }
+
+  // Validate the proof for this exact state, then consume it conditionally
+  // before contacting Google. The conditional update makes duplicate or
+  // concurrent callbacks fail closed while allowing callbacks in either order.
+  const proof = cookieValue(request, googleProofCookieName(state));
+  if (!/^[0-9a-f]{32}$/.test(proof)) return seeOther("/?sign_in=failed");
+  await ensureGoogleStateTable(env.DB);
+  const stateHash = await sha256Hex(state);
+  const consumed = await env.DB.prepare(
+    "UPDATE shipsite_google_oauth_states SET used_at_ms = ? WHERE state_hash = ? AND proof_hash = ? AND expires_at_ms > ? AND used_at_ms IS NULL RETURNING state_hash",
+  ).bind(Date.now(), stateHash, await sha256Hex(proof), Date.now()).first();
+  if (!consumed) return seeOther("/?sign_in=failed");
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
@@ -320,7 +374,6 @@ async function handleGoogleCallback(request, env) {
   }
   const email = text(profile?.email, 200);
   if (!isEmail(email)) return seeOther("/?sign_in=failed");
-  if (!env.DB) return seeOther("/?sign_in=failed");
 
   const userId = `google:${text(profile.sub, 120)}`;
   const now = new Date().toISOString();
