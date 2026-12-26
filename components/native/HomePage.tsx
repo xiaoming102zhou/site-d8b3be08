@@ -6,6 +6,7 @@
 
 import { CopyTable, type CopyTableShape } from "./DocParts";
 import { DemandRadar } from "./DemandRadar";
+import { EditableDemandCard } from "./EditableDemandCard";
 import { RichText } from "./RichText";
 import { SiteFooter, SiteHeader, type ChromeConfig } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -49,16 +50,13 @@ export default function HomePage({
       <main id="main" className="page-main">
         <section className="hero home-stage" id="tool" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
-          <DemandRadar t={t} />
-        </section>
-
-        {content.heroText ? (
-          <div className="band wrap home-opening">
-            <p className="home-lede">
+          {content.heroText ? (
+            <p className="home-hint">
               <RichText text={content.heroText} />
             </p>
-          </div>
-        ) : null}
+          ) : null}
+          <DemandRadar t={t} />
+        </section>
 
         {sections.map((section, index) => (
           <section
@@ -76,6 +74,8 @@ export default function HomePage({
                 </p>
               ) : null}
             </div>
+
+            {section.id === "filled-card" ? <EditableDemandCard /> : null}
 
             {section.steps?.length ? (
               <ol className="step-list">
