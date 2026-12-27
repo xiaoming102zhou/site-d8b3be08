@@ -7,6 +7,7 @@
 // 4. 一张都不命中时不编卡片，给出相邻类目与最接近的三张。
 
 import { ALL_CATEGORIES, DEMAND_CARDS, type DemandCard } from "./features";
+import { isConcreteSourceUrl } from "./source-url";
 
 export type Hit = {
   card: DemandCard;
@@ -39,7 +40,7 @@ export function evidenceOf(card: DemandCard): { filled: number; total: number } 
   const total = 8;
   const facts = [card.pain, card.workaround, card.gap, card.shape, card.users];
   let filled = facts.filter((value) => Boolean(value && value.trim())).length;
-  if (card.sourceUrl) filled += 1;
+  if (isConcreteSourceUrl(card.sourceUrl)) filled += 1;
   if (card.community && card.postedAt) filled += 1;
   if (card.observedAt) filled += 1;
   return { filled, total };
@@ -114,7 +115,9 @@ function planFor(cards: DemandCard[], heading: string): string {
       `   现有工具缺哪一步：${card.gap}`,
       `   最小可做形态：${card.shape}`,
       `   第一批用户在哪：${card.users}`,
-      `   原帖链接：${card.sourceUrl}（${card.community} · ${card.postedAt}）`,
+      ...(isConcreteSourceUrl(card.sourceUrl)
+        ? [`   原帖链接：${card.sourceUrl}（${card.community} · ${card.postedAt}）`]
+        : ["   原帖链接：未核验（缺少可打开的具体原帖链接）"]),
     );
   });
   return lines.join("\n");
@@ -123,10 +126,11 @@ function planFor(cards: DemandCard[], heading: string): string {
 /** 一次检索：方向短语 + 类目 → 命中的卡片、开工清单或相邻类目。 */
 export function matchDemand(rawQuery: string, category: string, cards: DemandCard[] = DEMAND_CARDS): MatchResult {
   const query = normalize(rawQuery);
+  const verifiedCards = cards.filter((card) => isConcreteSourceUrl(card.sourceUrl));
   const inCategory = Boolean(category) && category !== ALL_CATEGORIES;
 
   if (inCategory) {
-    const pool = cards.filter((card) => card.category === category);
+    const pool = verifiedCards.filter((card) => card.category === category);
     const hits = pool.map((card) => scoreCard(card, query)).sort(byScore).slice(0, 6);
     return {
       kind: "hit",
@@ -140,7 +144,7 @@ export function matchDemand(rawQuery: string, category: string, cards: DemandCar
     };
   }
 
-  const scored = cards.map((card) => scoreCard(card, query)).sort(byScore);
+  const scored = verifiedCards.map((card) => scoreCard(card, query)).sort(byScore);
   // 一张卡片算命中：两个以上标签落在方向短语里，或一个标签就盖住了三分之一以上的字，
   // 或整句几乎都是用卡片自己的说法写的（正文两字片段重合一半以上）。
   // 只碰上「宠物」这种两个字、方向短语八成是别的东西时，宁可说没有命中。

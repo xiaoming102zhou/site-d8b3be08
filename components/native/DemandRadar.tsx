@@ -10,6 +10,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ALL_CATEGORIES, CATEGORIES, DEMAND_CARDS, EXAMPLE_DIRECTIONS } from "../../lib/features";
 import { evidenceOf, matchDemand, type Hit, type MatchResult } from "../../lib/demand-match";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { isConcreteSourceUrl } from "../../lib/source-url";
 
 type ToolState = "idle" | "working" | "result";
 
@@ -389,9 +390,13 @@ function IndexRow({ hit, t, defaultOpen }: { hit: Hit; t: UiStrings; defaultOpen
             </div>
           </dl>
           <div className="radar-index-foot">
-            <a className="radar-post-link" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {t.toolPostLink}：{card.community}
-            </a>
+            {isConcreteSourceUrl(card.sourceUrl) ? (
+              <a className="radar-post-link" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {t.toolPostLink}：{card.community}
+              </a>
+            ) : (
+              <span className="radar-post-link" role="status">未核验：缺少可打开的具体原帖链接</span>
+            )}
             <span className="radar-grade">{formatMessage(t.toolEvidenceStamp, { filled: evidence.filled })}</span>
             <span className="radar-observed">{formatMessage(t.toolObserved, { date: card.observedAt })}</span>
           </div>

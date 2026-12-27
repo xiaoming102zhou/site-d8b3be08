@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { DEMAND_CARDS, type DemandCard } from "../../lib/features";
+import { isConcreteSourceUrl } from "../../lib/source-url";
 
 type EditableField = "title" | "pain" | "workaround" | "gap" | "shape" | "users";
 
@@ -26,10 +27,14 @@ export function EditableDemandCard() {
     <article className="editable-demand-card" data-example-card="filled-editable">
       <div className="editable-demand-card-head">
         <div>
-          <p className="editable-demand-card-kicker">真实示例 · 可编辑副本</p>
+          <p className="editable-demand-card-kicker">{isConcreteSourceUrl(card.sourceUrl) ? "真实示例 · 可编辑副本" : "未核验记录 · 可编辑副本"}</p>
           <p className="editable-demand-card-meta">{card.community} · {card.postedAt} · {card.category}</p>
         </div>
-        <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">查看原帖</a>
+        {isConcreteSourceUrl(card.sourceUrl) ? (
+          <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">查看原帖</a>
+        ) : (
+          <span role="status">未核验：缺少可打开的具体原帖链接</span>
+        )}
       </div>
       <div className="editable-demand-card-fields">
         {FIELDS.map(({ key, label }) => (
