@@ -96,7 +96,7 @@ export default function GuideDemandCardPage({ route, content, config }: Props) {
     <PageShell config={config} activePath={route.path}>
       <main id="main" className="page-main doc-page">
         <DocHead h1={doc.h1} heroText={doc.heroText} />
-        <div className="demand-card-guide-tool" aria-label="可编辑需求卡片示例">
+        <div role="group" className="demand-card-guide-tool" aria-label="可编辑需求卡片示例">
           <EditableDemandCard />
         </div>
 
