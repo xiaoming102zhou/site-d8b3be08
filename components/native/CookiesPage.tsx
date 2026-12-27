@@ -19,6 +19,7 @@ type Props = {
 type LegalContent = {
   h1: string;
   heroText: string;
+  lastUpdated?: { dateTime: string; text: string };
   sections: CopySection[];
 };
 
@@ -30,7 +31,7 @@ export default function CookiesPage({ route, content, config }: Props) {
   return (
     <PageShell config={config} activePath={route.path}>
       <main id="main" className="page-main doc-page">
-        <DocHead h1={c.h1} heroText={c.heroText} />
+        <DocHead h1={c.h1} heroText={c.heroText} lastUpdated={c.lastUpdated} />
 
         <div className="cookie-list">
           {sections.map((section) => (

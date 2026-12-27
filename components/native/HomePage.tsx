@@ -62,7 +62,7 @@ export default function HomePage({
         {sections.map((section, index) => (
           <section
             key={section.id}
-            id={section.id === "tool" ? "tool-guide" : section.id}
+            id={section.id === "tool" ? "tool-guide" : section.id === "filled-card" ? "what-you-get" : section.id}
             data-section={section.id}
             className={`band wrap${index % 2 === 1 ? " band-alt" : ""}`}
             aria-labelledby={`${section.id}-title`}

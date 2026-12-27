@@ -13,6 +13,7 @@ import type { ChromeConfig } from "../site/SiteChrome";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { PageShell } from "./PageShell";
+import { EditableDemandCard } from "./EditableDemandCard";
 import { RichText } from "./RichText";
 import { DocHead, DocToc, FaqList, type CopyItem, type CopySection, type FaqEntry } from "./DocParts";
 
@@ -95,6 +96,9 @@ export default function GuideDemandCardPage({ route, content, config }: Props) {
     <PageShell config={config} activePath={route.path}>
       <main id="main" className="page-main doc-page">
         <DocHead h1={doc.h1} heroText={doc.heroText} />
+        <div className="demand-card-guide-tool" aria-label="可编辑需求卡片示例">
+          <EditableDemandCard />
+        </div>
 
         <div className="doc-layout">
           <article className="doc-article">
