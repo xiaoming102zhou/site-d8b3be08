@@ -79,6 +79,7 @@ export default function HomePage({
             {section.id === "filled-card" ? <EditableDemandCard /> : null}
 
             {section.steps?.length ? (
+              <>
               <ol className="step-list">
                 {section.steps.map((step) => (
                   <li key={step.title}>
@@ -91,6 +92,13 @@ export default function HomePage({
                   </li>
                 ))}
               </ol>
+              {section.id === "how-it-works" ? (
+                <figure className="home-figure directions-figure">
+                  <img src="/images/first-directions.png" alt="从一个方向到需求卡片的示意" loading="lazy" />
+                  <figcaption>从方向到可核验需求卡片的实际路径。</figcaption>
+                </figure>
+              ) : null}
+              </>
             ) : null}
 
             {section.items?.length ? (
