@@ -817,6 +817,24 @@ p, li { text-wrap: pretty; }
 .section-head { display: grid; gap: 0.55rem; margin: 0 0 1.75rem; }
 .section-head h2 { margin: 0; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.35; max-width: 80ch; }
 .section-lead { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.75; max-width: 80ch; }
+/* Keep every explanatory block on the same readable measure instead of letting
+   the full band width change the line length from section to section. */
+.band.wrap > :where(.section-head, .step-list, .points-list, .doc-table-wrap, .home-figure, .faq-list) {
+  width: 100%;
+  max-width: 80ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.band.wrap > .section-head h2,
+.band.wrap > .section-head .section-lead { max-width: none; }
+:where(.page-head, .price-head, .doc-head, .section-head) {
+  max-width: 80ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+:where(.page-head, .price-head, .doc-head, .section-head) h1,
+:where(.page-head, .price-head, .doc-head, .section-head) h2,
+:where(.page-head, .price-head, .doc-head, .section-head) p { max-width: none; }
 .reading-band > .doc-section { max-width: 80ch; margin-inline: auto; }
 
 .faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
@@ -1776,7 +1794,20 @@ a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px
 
 /* 桌面宽屏：可扫描的清单与问答排成多列，首页不再被一列字拉长；窄屏仍是单列。 */
 @media (min-width: 900px) {
-  .step-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; align-items: start; }
-  .points-list { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem 2rem; align-items: start; }
-  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); column-gap: 2.5rem; row-gap: 1.25rem; align-items: start; }
+  /* Keep explanatory items at the same reading measure as their section copy. */
+  .step-list,
+  .points-list,
+  .faq-list { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+}
+
+/* One shared measure for page headings and prose, including component rules
+   that otherwise widen a later block independently of its section. */
+:where(.page-head, .price-head, .doc-head, .section-head) {
+  max-width: 80ch;
+}
+:where(.page-head, .price-head, .doc-head, .section-head) :where(h1, h2, p),
+.home-lede,
+.faq-item :where(dd, p),
+.trust-band .section-lead {
+  max-width: none;
 }
