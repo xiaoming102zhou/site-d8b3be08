@@ -815,9 +815,20 @@ p, li { text-wrap: pretty; }
 .section-lead { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.75; max-width: 80ch; }
 .reading-band > .doc-section { max-width: 80ch; margin-inline: auto; }
 
-.faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.faq-item dt { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.45; margin: 0 0 0.35rem; }
-.faq-item dd { margin: 0; color: var(--text-muted); max-width: 72ch; }
+.faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.faq-item {
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.faq-item :where(dt, h3) {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin: 0 0 0.65rem;
+}
+.faq-item :where(dd, p) { margin: 0; color: var(--text-muted); max-width: 72ch; }
 
 .page-end-band { background: var(--surface); }
 .doc-page .page-end {
@@ -1763,5 +1774,5 @@ a.radar-download:focus-visible { outline: 2px solid #2c5748; outline-offset: 2px
 @media (min-width: 900px) {
   .step-list { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; align-items: start; }
   .points-list { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.5rem 2rem; align-items: start; }
-  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); column-gap: 2.5rem; row-gap: 0.75rem; align-items: start; }
+  .faq-list { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); column-gap: 2.5rem; row-gap: 1.25rem; align-items: start; }
 }
