@@ -581,6 +581,10 @@ a:hover { color: #f7c355; }
 .ss-flow p, .ss-flow li, .section-lead, .home-lede, .step-list p, .points-list p,
 .doc-article p, .doc-article li, .cookie-copy p, .cookie-copy li { max-width: 80ch; text-wrap: pretty; }
 
+/* Keep introductory copy wide enough for balanced phrase breaks at desktop widths. */
+.section-lead, .home-lede { max-width: min(880px, 100%); }
+li { text-wrap: pretty; }
+
 .points-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .points-list > li {
   padding: 1rem 1.15rem;
@@ -1399,7 +1403,7 @@ a.button-primary, a.button-secondary, .plan-switch-btn, .doc-link { text-decorat
 /* 工具下面才是导语 */
 .home-opening { padding-block: clamp(1.6rem, 3vw, 2.6rem); }
 .home-lede {
-  max-width: 80ch;
+  max-width: min(880px, 100%);
   margin: 0 auto;
   font-size: 1.05rem;
   line-height: 1.8;
