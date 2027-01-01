@@ -137,7 +137,7 @@ export default function PricingPage({ route, content, config }: Props) {
   return (
     <>
       <SiteHeader config={config} activePath={route.path} />
-      <main id="main" className="page-main">
+      <main id="main" className="page-main pricing-page">
         <section className="page-head wrap" aria-labelledby="page-title">
           <h1 id="page-title">{content.h1}</h1>
           {content.heroText ? (
