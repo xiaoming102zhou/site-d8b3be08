@@ -222,6 +222,16 @@
       "canonical": "/guides/demand-card/",
       "navLabel": "需求卡片模板",
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/gummysearch/",
+      "contentKey": "gummysearch",
+      "title": "GummySearch 替代：用需求雷达整理公开需求",
+      "description": "寻找 GummySearch 替代方案？需求雷达在浏览器里按方向匹配带原帖出处的需求卡片，并提供可复制的开工清单；先看公开证据，再决定下一步。",
+      "index": true,
+      "canonical": "/gummysearch/",
+      "navLabel": "GummySearch 替代",
+      "lastModified": "2026-12-28"
     }
   ],
   "nav": [
@@ -236,6 +246,10 @@
     {
       "label": "需求卡片模板",
       "href": "/guides/demand-card/"
+    },
+    {
+      "label": "GummySearch 替代",
+      "href": "/gummysearch/"
     }
   ],
   "navGroups": [],
