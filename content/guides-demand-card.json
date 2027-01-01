@@ -3,7 +3,7 @@
   "description": "一份可直接复制的需求卡片模板，讲清需求卡片怎么写、需求卡片字段、出处核验、缺项处理与复核规则。填完回首页检索同类需求。",
   "h1": "需求卡片模板：字段怎么写、填完怎么核验",
   "heroText": "先把一张卡填到可核验，再带着它回首页检索同类需求。",
-  "ctas": [{ "label": "回首页检索同类需求", "href": "/", "primary": true }],
+  "ctas": [{ "label": "回首页检索同类需求", "href": "/", "primary": true }, { "label": "了解 GummySearch 替代", "href": "/gummysearch/" }],
   "sections": [
     {
       "id": "fields",
