@@ -836,6 +836,10 @@ p, li { text-wrap: pretty; }
 :where(.page-head, .price-head, .doc-head, .section-head) h2,
 :where(.page-head, .price-head, .doc-head, .section-head) p { max-width: none; }
 .reading-band > .doc-section { max-width: 80ch; margin-inline: auto; }
+/* Keep pricing prose in a readable 45–75 character measure. */
+.pricing-page .page-lede,
+.pricing-page .band.wrap > .section-head .section-lead,
+.pricing-page .reading-band > .doc-section { max-width: 75ch; }
 
 .faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .faq-item {
